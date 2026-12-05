@@ -75,8 +75,8 @@ const CONTENT = {
     ctaQuote: 'Demander un devis',
     ctaWhatsApp: 'Consultation WhatsApp',
     ctaIdeas: [
-      "Former mon équipe commerciale à rédiger avec l'IA",
-      'Un atelier IA responsable pour notre comité de direction',
+      "Former mon équipe marketing à rédiger avec l'IA",
+      'Sensibiliser notre équipe RH à l’IA responsable',
       'Automatiser nos comptes rendus de réunion',
       'Apprendre à créer nos visuels avec l’IA',
     ],
@@ -129,8 +129,8 @@ const CONTENT = {
     ctaQuote: 'Get a quote',
     ctaWhatsApp: 'WhatsApp consultation',
     ctaIdeas: [
-      'Train my sales team to write with AI',
-      'A responsible-AI workshop for our leadership team',
+      'Train my marketing team to write with AI',
+      'A responsible-AI session for our HR team',
       'Automate our meeting notes',
       'Learn to create our visuals with AI',
     ],

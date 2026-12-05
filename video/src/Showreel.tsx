@@ -3,14 +3,14 @@ import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { COPY, type Locale } from "./brand";
 import { Opening } from "./scenes/Opening";
-import { Intelligence } from "./scenes/Intelligence";
+import { Intelligence, INTELLIGENCE_DURATION } from "./scenes/Intelligence";
 import { Skills, SKILLS_DURATION } from "./scenes/Skills";
 import { EndCard, Proof, Responsible } from "./scenes/Closing";
 
 export type ShowreelProps = { locale: Locale };
 
 const T = 15; // crossfade length, frames
-const SCENES = [150, 150, SKILLS_DURATION, 150, 105, 150];
+const SCENES = [150, INTELLIGENCE_DURATION, SKILLS_DURATION, 150, 105, 150];
 export const SHOWREEL_DURATION = SCENES.reduce((a, b) => a + b, 0) - T * (SCENES.length - 1);
 
 const xfade = () => <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: T })} />;
@@ -25,7 +25,7 @@ export const Showreel: React.FC<ShowreelProps> = ({ locale }) => {
     <TransitionSeries>
       <TransitionSeries.Sequence name="Opening" durationInFrames={150}><Opening copy={copy} /></TransitionSeries.Sequence>
       {xfade()}
-      <TransitionSeries.Sequence name="Intelligence" durationInFrames={150}><Intelligence copy={copy} /></TransitionSeries.Sequence>
+      <TransitionSeries.Sequence name="Intelligence" durationInFrames={INTELLIGENCE_DURATION}><Intelligence copy={copy} /></TransitionSeries.Sequence>
       {xfade()}
       <TransitionSeries.Sequence name="Skills" durationInFrames={SKILLS_DURATION}><Skills copy={copy} /></TransitionSeries.Sequence>
       {xfade()}

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageSquare, ImageIcon, Workflow, FileSpreadsheet, Sparkles, User, ShieldCheck, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { MessageSquare, ImageIcon, Workflow, FileSpreadsheet, Sparkles, User, ShieldCheck, ArrowRight, ArrowUpRight, Building2, MapPin, MonitorSmartphone, Lock, Scale, BadgeCheck, Eye, GraduationCap, Languages, Layers, Users, Rocket, type LucideIcon } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import HeroSection from '../components/home/HeroSection';
 import ShowreelSection from '../components/home/ShowreelSection';
@@ -19,9 +19,13 @@ const PILLAR_ICONS = [MessageSquare, ImageIcon, Workflow, FileSpreadsheet];
 const PILLAR_AGENTS: AgentId[] = ['text', 'visual', 'voice', 'data'];
 /** Bento spans on md+: wide, narrow / narrow, wide. */
 const PILLAR_SPANS = ['md:col-span-7', 'md:col-span-5', 'md:col-span-5', 'md:col-span-7'];
-/** Positions (%) of the roles around the hub in the company card. */
-const ROLE_POS: [number, number, AgentId][] = [[16, 22, 'text'], [84, 22, 'visual'], [16, 80, 'data'], [84, 80, 'voice']];
-const TOOLS = ['ChatGPT', 'Claude', 'Gemini', 'Canva'];
+/** Positions (%) of the roles around the hub in the company card (the teams on the CV: HR, marketing, support). */
+const ROLE_POS: [number, number, AgentId][] = [[15, 24, 'text'], [85, 24, 'visual'], [50, 92, 'data']];
+/** Tools orbiting the independent: only ones Antony trains on (CV 2026). */
+const TOOLS = ['ChatGPT', 'Claude', 'Gemini', 'NotebookLM'];
+const COMPANY_PILL_ICONS: LucideIcon[] = [Building2, MapPin, MonitorSmartphone];
+const SOLO_PILL_ICONS: LucideIcon[] = [User, MonitorSmartphone, MapPin];
+const RESPONSIBLE_ICONS: LucideIcon[] = [Lock, Scale, BadgeCheck, Eye];
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 const CONTENT = {
@@ -60,7 +64,10 @@ const CONTENT = {
     yearNow: "Aujourd'hui",
     yearNowDesc: "Formations IA en français ou en anglais",
     portraitTag: 'Antony Addy · formateur IA',
-    roles: ['RH', 'Marketing', 'Support', 'Direction'],
+    roles: ['RH', 'Marketing', 'Support'],
+    companyPills: ['En intra', 'Sur site', 'À distance'],
+    soloPills: ['Individuel', 'En visio', 'En présentiel'],
+    responsiblePills: ['RGPD', 'AI Act', 'Fiabilité des réponses', 'Regard critique'],
     worksEyebrow: 'Réalisations',
     worksTitle: "Des plateformes que j'ai conçues avec l'IA",
     worksDesc: "La meilleure preuve de ce que l'IA générative permet : ces plateformes d'apprentissage de l'anglais, dont ma suite Fluentory, je les ai imaginées, développées et mises en ligne moi-même, en m'appuyant sur l'IA.",
@@ -111,7 +118,10 @@ const CONTENT = {
     yearNow: 'Today',
     yearNowDesc: 'AI training in French or English',
     portraitTag: 'Antony Addy · AI trainer',
-    roles: ['HR', 'Marketing', 'Support', 'Leadership'],
+    roles: ['HR', 'Marketing', 'Support'],
+    companyPills: ['In-house', 'On-site', 'Remote'],
+    soloPills: ['One-to-one', 'Online', 'In person'],
+    responsiblePills: ['GDPR', 'EU AI Act', 'Answer reliability', 'Critical eye'],
     worksEyebrow: 'Work',
     worksTitle: "Platforms I built with AI",
     worksDesc: "The best proof of what generative AI makes possible: these English-learning platforms, including my Fluentory suite — I imagined, built and shipped them myself, with the help of AI.",
@@ -190,12 +200,13 @@ const Home = () => {
       <HeroSection />
 
       {/* Pillars: four skills, each made by one of the hero's agents */}
-      <section className="relative py-14 sm:py-24 bg-background overflow-hidden">
+      <section className="relative py-12 sm:py-20 bg-background overflow-hidden">
         <div className="hs-glow" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="motion-drift absolute inset-x-0 top-0 h-96 bg-dot-grid [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={t.pillarsEyebrow}
+            icon={Layers}
             title={t.pillarsTitle}
             description={t.pillarsDesc}
           />
@@ -207,7 +218,7 @@ const Home = () => {
               return (
                 <div
                   key={pillar.title}
-                  className={`card-surface hs-card hs-spot relative p-6 sm:p-8 ${PILLAR_SPANS[index]}`}
+                  className={`card-surface hs-card hs-spot relative p-5 sm:p-7 ${PILLAR_SPANS[index]}`}
                   style={{ '--hue': AGENT_HUE[agent] } as React.CSSProperties}
                   data-reveal
                 >
@@ -231,49 +242,53 @@ const Home = () => {
           </div>
 
           {/* Cross-cutting: responsible use, ethics, RGPD */}
-          <div className="hs-band mt-5 sm:mt-6 p-6 sm:p-9" data-reveal>
+          <div className="hs-band mt-5 sm:mt-6 p-6 sm:p-7" data-reveal>
             <div className="relative flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[hsl(var(--ia-amber))] text-[hsl(230_48%_12%)] shadow-glow-warm">
                 <ShieldCheck className="h-7 w-7" />
               </div>
               <div>
                 <h3 className="font-display text-xl font-semibold text-white mb-1.5">{t.responsibleTitle}</h3>
-                <p className="text-white/70 text-sm sm:text-base leading-relaxed mb-3 max-w-3xl">
+                <p className="text-white/70 text-sm sm:text-base leading-relaxed mb-4 max-w-3xl">
                   {t.responsibleBody}
                 </p>
-                <Link to={lp('/diagnostic')} onClick={handleNavClick} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--ia-amber))] hover:underline">
-                  {t.responsibleCta}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                <div className="hs-pills is-dark mb-4" aria-hidden="true">
+                  {t.responsiblePills.map((label, i) => { const Ic = RESPONSIBLE_ICONS[i]; return <span key={label} className="hs-pill"><Ic />{label}</span>; })}
+                </div>
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-7 gap-y-4">
+                  <Link to={lp('/formations')} onClick={handleNavClick}>
+                    <Button size="lg" className="w-full sm:w-auto bg-white text-[hsl(230_48%_14%)] hover:bg-white/90">
+                      {t.moreCta}
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </Link>
+                  <Link to={lp('/diagnostic')} onClick={handleNavClick} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--ia-amber))] hover:underline">
+                    {t.responsibleCta}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="text-center mt-12">
-            <Link to={lp('/formations')} onClick={handleNavClick}>
-              <Button size="lg">
-                {t.moreCta}
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-          </div>
         </div>
       </section>
 
       <ShowreelSection />
 
       {/* Audience split: a team around AI, one person with their tools */}
-      <section className="relative py-14 sm:py-24 bg-secondary/40 overflow-hidden">
+      <section className="relative py-12 sm:py-20 bg-secondary/40 overflow-hidden">
         <div className="hs-glow" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={t.audienceEyebrow}
+            icon={Users}
             title={t.audienceTitle}
             description={t.audienceDesc}
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" data-reveal-group>
-            <div className="card-surface hs-card hs-spot p-8 sm:p-10" data-reveal>
+            <div className="card-surface hs-card hs-spot p-7 sm:p-8" data-reveal>
               <div className="hs-team" aria-hidden="true">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none">
                   {ROLE_POS.map(([x, y]) => <path key={`${x}-${y}`} d={`M50 50 C ${(50 + x) / 2} 50, ${(50 + x) / 2} ${y}, ${x} ${y}`} vectorEffect="non-scaling-stroke" />)}
@@ -287,10 +302,13 @@ const Home = () => {
               <p className="text-muted-foreground leading-relaxed mb-5">
                 {t.companyBody}
               </p>
-              <p className="text-sm font-semibold text-primary">{t.companyFoot}</p>
+              <p className="sr-only">{t.companyFoot}</p>
+              <div className="hs-pills is-light" aria-hidden="true">
+                {t.companyPills.map((label, i) => { const Ic = COMPANY_PILL_ICONS[i]; return <span key={label} className="hs-pill"><Ic />{label}</span>; })}
+              </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl bg-ia-navy p-8 sm:p-10 text-white shadow-card-hover isolate" data-reveal>
+            <div className="relative overflow-hidden rounded-2xl bg-ia-navy p-7 sm:p-8 text-white shadow-card-hover isolate" data-reveal>
               <div className="absolute inset-0 bg-dot-grid-dark" />
               <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[hsl(26_95%_62%/0.35)] blur-3xl" aria-hidden="true" />
               <div className="absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-[hsl(330_85%_62%/0.25)] blur-3xl" aria-hidden="true" />
@@ -306,7 +324,10 @@ const Home = () => {
                 <p className="text-white/70 leading-relaxed mb-5">
                   {t.soloBody}
                 </p>
-                <p className="text-sm font-semibold text-[hsl(var(--ia-amber))]">{t.soloFoot}</p>
+                <p className="sr-only">{t.soloFoot}</p>
+                <div className="hs-pills is-dark" aria-hidden="true">
+                  {t.soloPills.map((label, i) => { const Ic = SOLO_PILL_ICONS[i]; return <span key={label} className="hs-pill"><Ic />{label}</span>; })}
+                </div>
               </div>
             </div>
           </div>
@@ -314,11 +335,11 @@ const Home = () => {
       </section>
 
       {/* Approach teaser: the person behind it, on the studio's navy */}
-      <section className="hs-journey py-16 sm:py-28">
+      <section className="hs-journey py-14 sm:py-20">
         <div className="hero-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="absolute inset-0 bg-dot-grid-dark [mask-image:radial-gradient(70%_80%_at_30%_50%,black,transparent)]" aria-hidden="true" />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center" data-reveal-group>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center" data-reveal-group>
             <div className="lg:col-span-5" data-reveal="image">
               <div className="hs-portrait">
                 <span className="frame" aria-hidden="true" />
@@ -345,11 +366,11 @@ const Home = () => {
                 {t.journeyBody}
               </p>
               <ol className="hs-timeline">
-                <li style={{ '--hue': 256 } as React.CSSProperties}><span className="y">2017</span><span className="d">{t.year2017}</span></li>
-                <li style={{ '--hue': 330 } as React.CSSProperties}><span className="y">2023</span><span className="d">{t.year2023}</span></li>
-                <li style={{ '--hue': 26 } as React.CSSProperties}><span className="y">{t.yearNow}</span><span className="d">{t.yearNowDesc}</span></li>
+                <li style={{ '--hue': 256 } as React.CSSProperties}><span className="ic" aria-hidden="true"><GraduationCap /></span><span className="y">2017</span><span className="d">{t.year2017}</span></li>
+                <li style={{ '--hue': 330 } as React.CSSProperties}><span className="ic" aria-hidden="true"><Sparkles /></span><span className="y">2023</span><span className="d">{t.year2023}</span></li>
+                <li style={{ '--hue': 26 } as React.CSSProperties}><span className="ic" aria-hidden="true"><Languages /></span><span className="y">{t.yearNow}</span><span className="d">{t.yearNowDesc}</span></li>
               </ol>
-              <Link to={lp('/a-propos')} onClick={handleNavClick} className="inline-block mt-10">
+              <Link to={lp('/a-propos')} onClick={handleNavClick} className="inline-block mt-8">
                 <Button size="lg" variant="outline" className="border-white/40 bg-white/5 text-white hover:bg-white hover:text-primary backdrop-blur-sm">
                   {t.journeyCta}
                   <ArrowRight className="h-4 w-4" />
@@ -361,11 +382,12 @@ const Home = () => {
       </section>
 
       {/* Réalisations — plateformes construites avec l'IA (preuve concrète) */}
-      <section className="relative py-14 sm:py-24 bg-background overflow-hidden">
+      <section className="relative py-12 sm:py-20 bg-background overflow-hidden">
         <div className="hs-glow" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={t.worksEyebrow}
+            icon={Rocket}
             title={t.worksTitle}
             description={t.worksDesc}
           />
@@ -384,7 +406,7 @@ const Home = () => {
                   <div className="hs-chrome"><i /><i /><i /><span>{host(c.url)}</span></div>
                   <span className="hs-mono">{c.name}</span>
                 </div>
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-5">
                   <div className="mb-3 flex items-start justify-between gap-3">
                     <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
                       {c.tag}
@@ -405,7 +427,7 @@ const Home = () => {
       </section>
 
       {/* CTA */}
-      <section className="hs-cta relative py-16 sm:py-28 bg-ia-gradient text-white overflow-hidden isolate">
+      <section className="hs-cta relative py-14 sm:py-20 bg-ia-gradient text-white overflow-hidden isolate">
         <div className="hero-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="absolute inset-0 bg-dot-grid-dark" />
         <div className="relative max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8" data-reveal="fade">

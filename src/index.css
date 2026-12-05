@@ -360,8 +360,11 @@
   background: radial-gradient(120% 120% at 70% 40%, #141a46 0%, #0a0d24 55%, #070919 100%);
 }
 @media (min-width: 1100px) {
-  .hero-stage { min-height: clamp(660px, calc(100svh - 72px), 900px); }
-  .hero-stage .hero-copy { max-width: 540px; }
+  /* copy and board share one centred frame (--half = half its inner width), so the
+     margins either side match at every width instead of the board hugging the window edge */
+  .hero-stage { --half: min(648px, 50vw - 32px); min-height: clamp(660px, calc(100svh - 72px), 900px); }
+  .hero-stage .hero-content { max-width: 1360px; }
+  .hero-stage .hero-copy { max-width: 560px; }
   .hero-stage .hero-head { font-size: clamp(3rem, 4.9vw, 4.7rem); }
 }
 /* the aurora: four slow colour fields, one per agent */
@@ -386,7 +389,7 @@
 @media (min-width: 1100px) {
   .hero-stage::after {
     content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background: linear-gradient(90deg, #0a0d24 0%, rgb(10 13 36 / 0.85) 32%, rgb(10 13 36 / 0) 50%);
+    background: linear-gradient(90deg, #0a0d24 0%, rgb(10 13 36 / 0.85) calc(50% - var(--half) + 420px), rgb(10 13 36 / 0) calc(50% - var(--half) + 600px));
   }
 }
 
@@ -408,7 +411,7 @@
 .hero-canvas {
   --s: 0.7;
   position: absolute; z-index: 1;
-  top: 6%; bottom: 0; left: 48%; right: -2%;
+  top: 0; bottom: 0; left: 48%; right: -2%;
   perspective: 1900px;
   pointer-events: none;
 }
@@ -417,6 +420,11 @@
   position: absolute; left: 50%; top: 50%; margin: -360px 0 0 -470px;
   transform-style: preserve-3d;
   transform: translateX(-2%) scale(calc(var(--s) * 0.93)) rotateX(calc(20deg - var(--py) * 8deg)) rotateY(calc(-18deg + var(--px) * 10deg)) rotateZ(4deg);
+}
+@media (min-width: 1100px) {
+  /* right of the copy column (560px + 24px gap), out to the frame's edge (+24px bleed) */
+  .hero-canvas { left: calc(50% - var(--half) + 584px); right: calc(50% - var(--half) - 24px); }
+  .hc-board { transform: translateY(44px) scale(calc(var(--s) * 1.06)) rotateX(calc(20deg - var(--py) * 8deg)) rotateY(calc(-18deg + var(--px) * 10deg)) rotateZ(4deg); }
 }
 @media (max-width: 1099px) {
   .hero-stage { justify-content: flex-start; }

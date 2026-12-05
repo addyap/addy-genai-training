@@ -5,8 +5,8 @@ import url from 'node:url';
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const toAbsolute = (p) => path.resolve(__dirname, p);
 
-// Pages are rendered and written under the /ia base path (see vite.config.ts).
-const BASE_PATH = '/ia';
+// The site is served at the root of ia.antonyaddy.com (see vite.config.ts).
+const BASE_PATH = '';
 const template = fs.readFileSync(toAbsolute(`dist${BASE_PATH}/index.html`), 'utf-8');
 const { render, preloadAllPages } = await import('./dist/server/entry-server.js');
 // Lazy page chunks must be loaded before renderToString, which cannot wait for them.
@@ -27,8 +27,7 @@ const enRoutes = frRoutes.map((r) => (r === '/' ? '/en' : `/en${r}`));
 
 const routesToPrerender = [...frRoutes, ...enRoutes];
 
-// Vercel serves dist/404.html for any path with no file, including unknown
-// /ia/* URLs. Prerender the app's own NotFound page there: Vercel's default
+// Vercel serves dist/404.html for any path with no file. Prerender the app's own NotFound page there: Vercel's default
 // 404 page has inline scripts that this app's CSP blocks. It stands in for
 // every unknown URL (FR or EN), so main.tsx renders it fresh, not hydrates it.
 {

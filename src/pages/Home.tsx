@@ -7,7 +7,7 @@ import SectionHeading from '../components/SectionHeading';
 import { Button } from '../components/ui/button';
 import { getCreations } from '../lib/creations';
 import { useLocale, localizePath, useT, type Locale } from '@/i18n';
-import { CONTACT_URL, PERSON_REF, BUSINESS_REF, whatsappUrl } from '@/lib/site';
+import { CONTACT_URL, PERSON_REF, BUSINESS_REF, SITE_URL, siteUrl, whatsappUrl } from '@/lib/site';
 
 const PILLAR_ICONS = [MessageSquare, ImageIcon, Workflow, FileSpreadsheet];
 const PILLAR_TONES = ['bg-primary/10 text-primary', 'bg-warm/20 text-warm-deep', 'bg-foreground/[0.07] text-foreground', 'bg-primary/10 text-primary'];
@@ -104,9 +104,9 @@ const buildJsonLd = (locale: Locale) => ({
   "description": locale === 'en'
     ? "Generative-AI training for companies and independent professionals, delivered in French or English"
     : "Formations en intelligence artificielle générative pour entreprises et indépendants, animées en français ou en anglais",
-  "url": "https://www.antonyaddy.com/ia",
+  "url": siteUrl('/'),
   "logo": "https://www.antonyaddy.com/brand/antony-addy-logo.png",
-  "image": "https://www.antonyaddy.com/ia/antonyaddy1.jpg",
+  "image": `${SITE_URL}/antonyaddy1.jpg`,
   "email": "formations@antonyaddy.com",
   "sameAs": ["https://www.linkedin.com/in/antonyaddy/"],
   "founder": PERSON_REF,

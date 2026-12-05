@@ -3,33 +3,23 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/ia/generateur-programme",
-      "destination": "https://www.antonyaddy.com/ia/ressources",
+      "source": "/generateur-programme",
+      "destination": "/ressources",
       "permanent": true
     },
     {
-      "source": "/ia/correction-email",
-      "destination": "https://www.antonyaddy.com/ia/ressources",
+      "source": "/correction-email",
+      "destination": "/ressources",
       "permanent": true
     },
     {
-      "source": "/ia/en/generateur-programme",
-      "destination": "https://www.antonyaddy.com/ia/en/ressources",
+      "source": "/en/generateur-programme",
+      "destination": "/en/ressources",
       "permanent": true
     },
     {
-      "source": "/ia/en/correction-email",
-      "destination": "https://www.antonyaddy.com/ia/en/ressources",
-      "permanent": true
-    },
-    {
-      "source": "/ia/contact",
-      "destination": "https://www.antonyaddy.com/contact?sujet=ia",
-      "permanent": true
-    },
-    {
-      "source": "/ia/en/contact",
-      "destination": "https://www.antonyaddy.com/contact?sujet=ia",
+      "source": "/en/correction-email",
+      "destination": "/en/ressources",
       "permanent": true
     },
     {
@@ -43,29 +33,49 @@
       "permanent": true
     },
     {
-      "source": "/",
-      "destination": "https://www.antonyaddy.com/ia",
+      "source": "/ia/generateur-programme",
+      "destination": "https://ia.antonyaddy.com/ressources",
       "permanent": true
     },
     {
-      "source": "/:path((?!ia(?:/|$)|_vercel/).+)",
-      "destination": "https://www.antonyaddy.com/ia/:path",
+      "source": "/ia/correction-email",
+      "destination": "https://ia.antonyaddy.com/ressources",
       "permanent": true
-    }
-  ],
-  "rewrites": [
+    },
+    {
+      "source": "/ia/en/generateur-programme",
+      "destination": "https://ia.antonyaddy.com/en/ressources",
+      "permanent": true
+    },
+    {
+      "source": "/ia/en/correction-email",
+      "destination": "https://ia.antonyaddy.com/en/ressources",
+      "permanent": true
+    },
+    {
+      "source": "/ia/contact",
+      "destination": "https://www.antonyaddy.com/contact?sujet=ia",
+      "permanent": true
+    },
+    {
+      "source": "/ia/en/contact",
+      "destination": "https://www.antonyaddy.com/contact?sujet=ia",
+      "permanent": true
+    },
     {
       "source": "/ia",
-      "destination": "/ia/index.html"
+      "destination": "https://ia.antonyaddy.com/",
+      "permanent": true
     },
     {
-      "source": "/ia/(.*)",
-      "destination": "/ia/index.html"
+      "source": "/ia/:path*",
+      "destination": "https://ia.antonyaddy.com/:path*",
+      "permanent": true
     }
   ],
   "headers": [
     {
-      "source": "/ia",
+      "source": "/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -74,16 +84,7 @@
       ]
     },
     {
-      "source": "/ia/(.*)",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.antonyaddy.com; font-src 'self'; connect-src 'self' https://gateway.umami.is https://cloud.umami.is; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; upgrade-insecure-requests"
-        }
-      ]
-    },
-    {
-      "source": "/ia/assets/(.*)",
+      "source": "/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

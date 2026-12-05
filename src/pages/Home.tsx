@@ -1,18 +1,28 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageSquare, ImageIcon, Workflow, FileSpreadsheet, Building2, User, ShieldCheck, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { MessageSquare, ImageIcon, Workflow, FileSpreadsheet, Sparkles, User, ShieldCheck, ArrowRight, ArrowUpRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import HeroSection from '../components/home/HeroSection';
 import ShowreelSection from '../components/home/ShowreelSection';
 import SectionHeading from '../components/SectionHeading';
 import SkillDemo from '../components/SkillDemo';
 import CtaComposer from '../components/CtaComposer';
+import { CANVAS, AGENT_HUE, type AgentId } from '../components/home/heroCanvas.data';
+import '../components/home/homeSections.css';
 import { Button } from '../components/ui/button';
 import { getCreations } from '../lib/creations';
 import { useLocale, localizePath, useT, type Locale } from '@/i18n';
-import { CONTACT_URL, PERSON_REF, BUSINESS_REF, SITE_URL, siteUrl, whatsappUrl } from '@/lib/site';
+import { CONTACT_URL, PERSON_REF, BUSINESS_REF, SITE_URL, siteUrl, whatsappUrl, asset } from '@/lib/site';
 
 const PILLAR_ICONS = [MessageSquare, ImageIcon, Workflow, FileSpreadsheet];
-const PILLAR_TONES = ['bg-primary/10 text-primary', 'bg-warm/20 text-warm-deep', 'bg-foreground/[0.07] text-foreground', 'bg-primary/10 text-primary'];
+/** Which of the hero's four agents makes each skill (and so its hue). */
+const PILLAR_AGENTS: AgentId[] = ['text', 'visual', 'voice', 'data'];
+/** Bento spans on md+: wide, narrow / narrow, wide. */
+const PILLAR_SPANS = ['md:col-span-7', 'md:col-span-5', 'md:col-span-5', 'md:col-span-7'];
+/** Positions (%) of the roles around the hub in the company card. */
+const ROLE_POS: [number, number, AgentId][] = [[16, 22, 'text'], [84, 22, 'visual'], [16, 80, 'data'], [84, 80, 'voice']];
+const TOOLS = ['ChatGPT', 'Claude', 'Gemini', 'Canva'];
+const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 const CONTENT = {
   fr: {
@@ -47,6 +57,10 @@ const CONTENT = {
     journeyCta: 'En savoir plus sur mon parcours',
     year2017: "Formateur Professionnel d'Adultes certifié d'État",
     year2023: "Premières formations en IA générative",
+    yearNow: "Aujourd'hui",
+    yearNowDesc: "Formations IA en français ou en anglais",
+    portraitTag: 'Antony Addy · formateur IA',
+    roles: ['RH', 'Marketing', 'Support', 'Direction'],
     worksEyebrow: 'Réalisations',
     worksTitle: "Des plateformes que j'ai conçues avec l'IA",
     worksDesc: "La meilleure preuve de ce que l'IA générative permet : ces plateformes d'apprentissage de l'anglais, dont ma suite Fluentory, je les ai imaginées, développées et mises en ligne moi-même, en m'appuyant sur l'IA.",
@@ -94,6 +108,10 @@ const CONTENT = {
     journeyCta: 'More about my background',
     year2017: "State-certified adult-education trainer",
     year2023: "First generative-AI training",
+    yearNow: 'Today',
+    yearNowDesc: 'AI training in French or English',
+    portraitTag: 'Antony Addy · AI trainer',
+    roles: ['HR', 'Marketing', 'Support', 'Leadership'],
     worksEyebrow: 'Work',
     worksTitle: "Platforms I built with AI",
     worksDesc: "The best proof of what generative AI makes possible: these English-learning platforms, including my Fluentory suite — I imagined, built and shipped them myself, with the help of AI.",
@@ -143,6 +161,19 @@ const Home = () => {
   const t = useT(CONTENT) as typeof CONTENT['fr'];
   const creations = getCreations(locale);
   const lp = (href: string) => localizePath(href, locale);
+  // a soft light follows the pointer across hue cards (fine pointers only)
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const onMove = (e: PointerEvent) => {
+      const el = (e.target as Element | null)?.closest<HTMLElement>('.hs-spot');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    };
+    document.addEventListener('pointermove', onMove, { passive: true });
+    return () => document.removeEventListener('pointermove', onMove);
+  }, []);
   const handleNavClick = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -158,8 +189,9 @@ const Home = () => {
 
       <HeroSection />
 
-      {/* Pillars */}
+      {/* Pillars: four skills, each made by one of the hero's agents */}
       <section className="relative py-14 sm:py-24 bg-background overflow-hidden">
+        <div className="hs-glow" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="motion-drift absolute inset-x-0 top-0 h-96 bg-dot-grid [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -168,23 +200,27 @@ const Home = () => {
             description={t.pillarsDesc}
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6" data-reveal-group>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6" data-reveal-group>
             {t.pillars.map((pillar, index) => {
               const Icon = PILLAR_ICONS[index];
+              const agent = PILLAR_AGENTS[index];
               return (
                 <div
                   key={pillar.title}
-                  className="card-surface relative overflow-hidden p-6 sm:p-8"
+                  className={`card-surface hs-card hs-spot relative p-6 sm:p-8 ${PILLAR_SPANS[index]}`}
+                  style={{ '--hue': AGENT_HUE[agent] } as React.CSSProperties}
                   data-reveal
                 >
+                  <span className="hs-bar" aria-hidden="true" />
+                  <span className="hs-agent" aria-hidden="true"><b>0{index + 1}</b>{CANVAS[locale].agents[agent]}</span>
                   <SkillDemo kind={index as 0 | 1 | 2 | 3} />
-                  <h3 className="relative flex items-center gap-2.5 font-display text-lg font-semibold text-foreground mb-3 pr-10">
-                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${PILLAR_TONES[index]}`}><Icon className="h-4 w-4" /></span>
+                  <h3 className="relative flex items-center gap-3 font-display text-lg sm:text-xl font-semibold text-foreground mb-3">
+                    <span className="hs-chip"><Icon className="h-4 w-4" /></span>
                     {pillar.title}
                   </h3>
                   <p className="relative text-muted-foreground text-sm leading-relaxed">{pillar.description}</p>
                   {pillar.link && (
-                    <Link to={lp(pillar.link.to)} className="relative mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+                    <Link to={lp(pillar.link.to)} className="relative mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
                       {pillar.link.label}
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
@@ -195,18 +231,17 @@ const Home = () => {
           </div>
 
           {/* Cross-cutting: responsible use, ethics, RGPD */}
-          <div className="mt-5 sm:mt-6 relative overflow-hidden rounded-2xl border border-warm/25 bg-warm/5 p-6 sm:p-8" data-reveal>
-            <div className="absolute inset-0 bg-dot-grid opacity-60" />
-            <div className="relative flex flex-col sm:flex-row items-start sm:items-center gap-5">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-warm text-warm-foreground shadow-glow-warm">
-                <ShieldCheck className="h-6 w-6" />
+          <div className="hs-band mt-5 sm:mt-6 p-6 sm:p-9" data-reveal>
+            <div className="relative flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[hsl(var(--ia-amber))] text-[hsl(230_48%_12%)] shadow-glow-warm">
+                <ShieldCheck className="h-7 w-7" />
               </div>
               <div>
-                <h3 className="font-display text-lg font-semibold text-foreground mb-1">{t.responsibleTitle}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-3">
+                <h3 className="font-display text-xl font-semibold text-white mb-1.5">{t.responsibleTitle}</h3>
+                <p className="text-white/70 text-sm sm:text-base leading-relaxed mb-3 max-w-3xl">
                   {t.responsibleBody}
                 </p>
-                <Link to={lp('/diagnostic')} onClick={handleNavClick} className="inline-flex items-center gap-1.5 text-sm font-medium text-warm-deep hover:underline">
+                <Link to={lp('/diagnostic')} onClick={handleNavClick} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--ia-amber))] hover:underline">
                   {t.responsibleCta}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -227,9 +262,10 @@ const Home = () => {
 
       <ShowreelSection />
 
-      {/* Audience split */}
-      <section className="py-14 sm:py-24 bg-secondary/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Audience split: a team around AI, one person with their tools */}
+      <section className="relative py-14 sm:py-24 bg-secondary/40 overflow-hidden">
+        <div className="hs-glow" aria-hidden="true"><i /><i /><i /><i /></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={t.audienceEyebrow}
             title={t.audienceTitle}
@@ -237,72 +273,97 @@ const Home = () => {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" data-reveal-group>
-            <div className="card-surface p-8 sm:p-10" data-reveal>
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary mb-6">
-                <Building2 className="h-7 w-7" />
+            <div className="card-surface hs-card hs-spot p-8 sm:p-10" data-reveal>
+              <div className="hs-team" aria-hidden="true">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                  {ROLE_POS.map(([x, y]) => <path key={`${x}-${y}`} d={`M50 50 C ${(50 + x) / 2} 50, ${(50 + x) / 2} ${y}, ${x} ${y}`} vectorEffect="non-scaling-stroke" />)}
+                </svg>
+                <span className="hub"><Sparkles className="h-6 w-6" /></span>
+                {ROLE_POS.map(([x, y, agent], i) => (
+                  <span key={agent} className="role" style={{ left: `${x}%`, top: `${y}%`, '--hue': AGENT_HUE[agent] } as React.CSSProperties}>{t.roles[i]}</span>
+                ))}
               </div>
               <h3 className="font-display text-2xl font-semibold text-foreground mb-3">{t.companyTitle}</h3>
               <p className="text-muted-foreground leading-relaxed mb-5">
                 {t.companyBody}
               </p>
-              <p className="text-sm font-medium text-primary">{t.companyFoot}</p>
+              <p className="text-sm font-semibold text-primary">{t.companyFoot}</p>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl bg-ia-navy p-8 sm:p-10 text-white shadow-card-hover" data-reveal>
+            <div className="relative overflow-hidden rounded-2xl bg-ia-navy p-8 sm:p-10 text-white shadow-card-hover isolate" data-reveal>
               <div className="absolute inset-0 bg-dot-grid-dark" />
+              <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[hsl(26_95%_62%/0.35)] blur-3xl" aria-hidden="true" />
+              <div className="absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-[hsl(330_85%_62%/0.25)] blur-3xl" aria-hidden="true" />
               <div className="relative">
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 text-white mb-6">
-                  <User className="h-7 w-7" />
+                <div className="hs-orbit" aria-hidden="true">
+                  <span className="ring" />
+                  <span className="hub"><User className="h-6 w-6" /></span>
+                  {TOOLS.map((tool, i) => (
+                    <span key={tool} className="sat" style={{ '--i': i } as React.CSSProperties}><span className="sy"><span>{tool}</span></span></span>
+                  ))}
                 </div>
                 <h3 className="font-display text-2xl font-semibold text-white mb-3">{t.soloTitle}</h3>
                 <p className="text-white/70 leading-relaxed mb-5">
                   {t.soloBody}
                 </p>
-                <p className="text-sm font-medium text-primary-foreground/90">{t.soloFoot}</p>
+                <p className="text-sm font-semibold text-[hsl(var(--ia-amber))]">{t.soloFoot}</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Approach teaser */}
-      <section className="py-14 sm:py-24 bg-background">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center" data-reveal-group>
-            <div className="lg:col-span-8" data-reveal>
-              <div className="inline-flex items-center gap-2 mb-4 rounded-full bg-primary/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+      {/* Approach teaser: the person behind it, on the studio's navy */}
+      <section className="hs-journey py-16 sm:py-28">
+        <div className="hero-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
+        <div className="absolute inset-0 bg-dot-grid-dark [mask-image:radial-gradient(70%_80%_at_30%_50%,black,transparent)]" aria-hidden="true" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center" data-reveal-group>
+            <div className="lg:col-span-5" data-reveal="image">
+              <div className="hs-portrait">
+                <span className="frame" aria-hidden="true" />
+                <span className="dim" aria-hidden="true">photo · 960×960</span>
+                <img
+                  src={asset('/antonyaddy1.jpg')}
+                  alt={locale === 'en' ? 'Antony Addy, generative AI trainer' : 'Antony Addy, formateur en IA générative'}
+                  width={960}
+                  height={960}
+                  loading="lazy"
+                />
+                <span className="tag"><i aria-hidden="true" />{t.portraitTag}</span>
+              </div>
+            </div>
+            <div className="lg:col-span-7" data-reveal>
+              <div className="inline-flex items-center gap-2 mb-5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/80">
+                <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--ia-amber))]" />
                 {t.journeyBadge}
               </div>
-              <p className="font-display text-2xl sm:text-3xl font-semibold text-foreground leading-snug mb-6">
+              <p className="hs-quote font-display text-white mb-6">
                 {t.journeyQuote}
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-white/70 leading-relaxed max-w-2xl">
                 {t.journeyBody}
               </p>
-              <Link to={lp('/a-propos')} onClick={handleNavClick} className="inline-block mt-6">
-                <Button variant="outline" size="lg">
+              <ol className="hs-timeline">
+                <li style={{ '--hue': 256 } as React.CSSProperties}><span className="y">2017</span><span className="d">{t.year2017}</span></li>
+                <li style={{ '--hue': 330 } as React.CSSProperties}><span className="y">2023</span><span className="d">{t.year2023}</span></li>
+                <li style={{ '--hue': 26 } as React.CSSProperties}><span className="y">{t.yearNow}</span><span className="d">{t.yearNowDesc}</span></li>
+              </ol>
+              <Link to={lp('/a-propos')} onClick={handleNavClick} className="inline-block mt-10">
+                <Button size="lg" variant="outline" className="border-white/40 bg-white/5 text-white hover:bg-white hover:text-primary backdrop-blur-sm">
                   {t.journeyCta}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-            </div>
-            <div className="lg:col-span-4" data-reveal>
-              <div className="card-surface p-8 text-center">
-                <div className="font-display text-5xl font-bold text-gradient mb-2">2017</div>
-                <p className="text-sm text-muted-foreground">{t.year2017}</p>
-                <div className="h-px bg-border my-6" />
-                <div className="font-display text-5xl font-bold text-gradient-warm mb-2">2023</div>
-                <p className="text-sm text-muted-foreground">{t.year2023}</p>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Réalisations — plateformes construites avec l'IA (preuve concrète) */}
-      <section className="py-14 sm:py-24 bg-secondary/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-14 sm:py-24 bg-background overflow-hidden">
+        <div className="hs-glow" aria-hidden="true"><i /><i /><i /><i /></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={t.worksEyebrow}
             title={t.worksTitle}
@@ -310,16 +371,19 @@ const Home = () => {
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" data-reveal-group>
-            {creations.map((c, index) => (
+            {creations.map((c) => (
               <a
                 key={c.name}
                 href={c.url}
                 target="_blank"
                 rel="noopener"
-                className="card-surface group relative flex flex-col overflow-hidden transition-shadow hover:shadow-card-hover"
+                className="card-surface hs-work group relative flex flex-col overflow-hidden hover:shadow-card-hover"
                 data-reveal
               >
-                <div className={`h-1.5 w-full bg-gradient-to-r ${c.accent}`} />
+                <div className={`hs-screen bg-gradient-to-br ${c.accent}`} aria-hidden="true">
+                  <div className="hs-chrome"><i /><i /><i /><span>{host(c.url)}</span></div>
+                  <span className="hs-mono">{c.name}</span>
+                </div>
                 <div className="flex flex-1 flex-col p-6">
                   <div className="mb-3 flex items-start justify-between gap-3">
                     <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
@@ -327,7 +391,7 @@ const Home = () => {
                     </span>
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
                   </div>
-                  <h3 className="font-display text-lg font-semibold text-foreground mb-2">{c.name}</h3>
+                  <h3 className="sr-only">{c.name}</h3>
                   <p className="text-sm leading-relaxed text-muted-foreground flex-1">{c.description}</p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
                     {t.discover}
@@ -341,7 +405,8 @@ const Home = () => {
       </section>
 
       {/* CTA */}
-      <section className="relative py-14 sm:py-24 bg-ia-gradient text-white overflow-hidden">
+      <section className="hs-cta relative py-16 sm:py-28 bg-ia-gradient text-white overflow-hidden isolate">
+        <div className="hero-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="absolute inset-0 bg-dot-grid-dark" />
         <div className="relative max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8" data-reveal="fade">
           <h2 className="text-3xl sm:text-4xl font-bold mb-6">

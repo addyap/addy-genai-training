@@ -3,28 +3,29 @@
 The home page's signature assets are generated from code, so they can be re-made,
 retuned or translated without hand work. Motion follows [MOTION.md](MOTION.md).
 
-## 1. Hero: the report and its answer (WebGL2)
+## 1. Hero: the studio (DOM, no canvas)
 
-`src/components/home/heroField.ts` draws the hero: while the instruction types, a
-40-page report assembles as page thumbnails on a tilted plane; when it is sent, the
-pages dissolve and the kept particles stream, line by line, into the five-point
-answer, sampled from the display font's glyphs (amber digits come from the
-report's highlighted facts).
+`src/components/home/HeroStudio.tsx` performs the hero's promise beside the copy: one
+everyday sentence types into a prompt, and the studio designs its answer live. An "IA"
+cursor lays the document out as outlined blocks tagged with their real measurements,
+writes into them word by word (skeleton bars sit on the true line positions, so
+nothing reflows), then checks the result (sources, real word count). The stage takes
+each use case's hue through the registered `--hue` custom property.
 
-- Raw WebGL2, one buffer and one shader, no library. `HeroSection.tsx` drives it
-  (typing, pointer, scroll, CTA warmth) and measures the copy's ink so the answer
-  never overlaps text: side by side from 1180 px, in its own band under the copy below.
-- The answer lines live in `HERO` (`HeroSection.tsx`) for both languages; keep them
-  short (about 25 characters) and in step with `video/src/brand.ts`.
-- Reduced motion, or no WebGL2: `drawStill()` paints the answer once in Canvas 2D.
-- Return visit in the same session: the answer fades in, already formed.
+- Content lives in `src/components/home/heroStudio.data.ts`: one use case per team, both
+  languages. Keep FR and EN in step, the examples modest and plausible, and the artifacts
+  short enough to fit the sheet (`.studio-paper` min-height).
+- All of it is real text: the prerender shows the first case finished, screen readers get
+  the instruction and result as text, and the clock pauses off screen or in a hidden tab.
+- Reduced motion: each case is shown finished; return visit in the same session: the first
+  case opens finished, then the cycle carries on.
 
 ## 2. Showreel and social cards (Remotion)
 
 `video/` is a separate Remotion project, with the site's fonts and tokens in
-`video/src/brand.ts`. `video/src/Field.tsx` imports the hero's `heroField.ts` and draws
-it frame by frame, so the film, the social cards and the page share one renderer
-(WebGL2, hence `--gl=angle`). Copy for both languages lives there too: keep it in step with
+`video/src/brand.ts`. `video/src/Field.tsx` draws the particle field
+(`src/components/home/heroField.ts`, the previous hero's renderer, now used by the film
+and social cards only) frame by frame (WebGL2, hence `--gl=angle`). Copy for both languages lives there too: keep it in step with
 the site, and never add prices (the end card says "sur devis").
 
 ```bash

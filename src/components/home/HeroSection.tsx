@@ -1,18 +1,18 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Button } from '../ui/button';
 import { useLocale, localizePath, type Locale } from '@/i18n';
 import { CONTACT_URL, whatsappUrl } from '@/lib/site';
-import HeroStudio from './HeroStudio';
-import { STUDIO } from './heroStudio.data';
+import HeroCanvas, { HeroPrompt } from './HeroCanvas';
+import { CANVAS } from './heroCanvas.data';
 
 /**
  * Signature hero — « De l'intention à l'intelligence ».
- * The copy is there from the first paint. Beside it, the studio (HeroStudio.tsx)
- * performs the promise: one everyday sentence, and the interface designs, writes and
- * checks its answer live, one team's use case after another, while the whole stage
- * takes that case's colour. The site does in front of you what the training teaches.
+ * The copy is there from the first paint. Behind and beside it, the living canvas
+ * (HeroCanvas.tsx): four AI agents build a board of real work at once, a poster, an
+ * email, a chart, a slide, a voice-over, a sheet, an automation, while the prompt box
+ * under the headline types each instruction as it starts. One sentence in, real work out.
  */
 
 const HERO = {
@@ -56,12 +56,16 @@ const HeroSection = () => {
   const lp = (href: string) => localizePath(href, locale);
   const handleNavClick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
   const stageRef = useRef<HTMLElement>(null);
+  const canvas = CANVAS[locale];
+  const [prompt, setPrompt] = useState(canvas.tiles[canvas.tiles.length - 1].prompt);
 
   // Entrance: starts as soon as React is live, never waits for anything else.
   useEffect(() => { stageRef.current?.classList.add('is-live'); }, []);
 
   return (
     <section ref={stageRef} className="hero-stage">
+      <div className="hero-aurora" aria-hidden="true"><i /><i /><i /><i /></div>
+      <HeroCanvas copy={canvas} onPrompt={setPrompt} />
       <div className="hero-content relative z-[3] w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <div className="hero-grid">
         <div className="hero-copy">
@@ -74,6 +78,10 @@ const HeroSection = () => {
           <span className="line"><span>{t.head1}</span></span>
           <span className="line"><span>{t.head2a}<span className="hero-grad">{t.head2b}</span></span></span>
         </h1>
+
+        <div className="hero-reveal hero-prompt-wrap mt-8">
+          <HeroPrompt label={canvas.promptLabel} prompt={prompt} />
+        </div>
 
         <p className="hero-sub hero-reveal mt-6 max-w-[46ch] text-lg sm:text-xl text-white/80 leading-relaxed">
           {t.subA}
@@ -119,9 +127,6 @@ const HeroSection = () => {
         </div>
         </div>
 
-        <div className="hero-studio-wrap hero-reveal">
-          <HeroStudio copy={STUDIO[locale]} />
-        </div>
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -9,8 +9,24 @@ interface SectionHeadingProps {
   className?: string;
 }
 
+/**
+ * Section heading. As it reveals, the title is briefly "laid out" like the hero
+ * studio does it: a dashed frame with its live measurement, then the frame lifts
+ * (`.gen-frame` in index.css; motion only, never on reduced motion).
+ */
 const SectionHeading = ({ eyebrow, title, description, align = 'center', light = false, className = '' }: SectionHeadingProps) => {
   const isCenter = align === 'center';
+  const frameRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      el.dataset.dim = `h2 · ${Math.round(el.offsetWidth)}×${Math.round(el.offsetHeight)}`;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   return (
     <div className={`${isCenter ? 'text-center mx-auto' : 'text-left'} max-w-3xl mb-10 sm:mb-16 ${className}`} data-reveal-group>
@@ -22,9 +38,11 @@ const SectionHeading = ({ eyebrow, title, description, align = 'center', light =
           {eyebrow}
         </div>
       )}
-      <h2 data-reveal="heading" className={`text-3xl sm:text-4xl font-bold mb-4 ${light ? 'text-white' : 'text-foreground'}`}>
-        {title}
-      </h2>
+      <div ref={frameRef} className={`gen-frame${isCenter ? ' mx-auto' : ''} mb-4`}>
+        <h2 data-reveal="heading" className={`text-3xl sm:text-4xl font-bold ${light ? 'text-white' : 'text-foreground'}`}>
+          {title}
+        </h2>
+      </div>
       {description && (
         <p data-reveal className={`text-lg sm:text-xl leading-relaxed ${light ? 'text-white/70' : 'text-muted-foreground'}`}>
           {description}

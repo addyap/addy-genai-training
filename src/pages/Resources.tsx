@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { ImageIcon, Workflow, FileSpreadsheet, Copy, Check, ArrowRight, ArrowUpRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import PageHero from '../components/PageHero';
 import SectionHeading from '../components/SectionHeading';
 import { Button } from '../components/ui/button';
 import { useToast } from '../hooks/use-toast';
@@ -17,6 +18,7 @@ const CONTENT = {
     badge: 'Ressources',
     h1: 'Guides et prompts, en libre accès',
     lede: "Un aperçu concret de ce qu'on travaille en formation — à utiliser dès maintenant",
+    heroPrompt: "Donne-moi un bon prompt pour une image de campagne.",
     copyToast: { title: 'Prompt copié', desc: "Collez-le directement dans votre outil d'IA préféré." },
     copyFail: { title: 'Copie impossible', desc: 'Sélectionnez le texte manuellement pour le copier.' },
     visualTitle: 'Bien écrire un prompt pour la création visuelle',
@@ -62,6 +64,7 @@ const CONTENT = {
     badge: 'Resources',
     h1: 'Guides and prompts, freely available',
     lede: "A concrete glimpse of what we work on in training — usable right now",
+    heroPrompt: "Give me a good prompt for a campaign image.",
     copyToast: { title: 'Prompt copied', desc: "Paste it straight into your favourite AI tool." },
     copyFail: { title: 'Copy failed', desc: 'Select the text manually to copy it.' },
     visualTitle: 'Writing a good prompt for visual creation',
@@ -157,22 +160,7 @@ const Resources = () => {
         jsonLd={resourcesJsonLd}
       />
 
-      {/* Hero */}
-      <section className="relative py-14 sm:py-20 bg-secondary/40 overflow-hidden">
-        <div className="absolute inset-0 bg-dot-grid" />
-        <div className="relative max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 mb-5 rounded-full bg-primary/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary animate-fade-in-up">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            {t.badge}
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-6 animate-fade-in-up animate-delay-100">
-            {t.h1}
-          </h1>
-          <p className="text-xl text-muted-foreground animate-fade-in-up animate-delay-200">
-            {t.lede}
-          </p>
-        </div>
-      </section>
+      <PageHero badge={t.badge} title={t.h1} lede={t.lede} prompt={t.heroPrompt} hue={168} />
 
       {/* Guide: prompt visuel */}
       <section id="prompt-visuel" className="py-14 sm:py-24 bg-background scroll-mt-20">

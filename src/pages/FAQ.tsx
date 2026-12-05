@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Wallet, CalendarClock, Layers, Info } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import PageHero from '../components/PageHero';
 import { Button } from '../components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../components/ui/accordion';
 import { useLocale, localizePath, useT, type Locale } from '@/i18n';
@@ -17,6 +18,7 @@ const CONTENT = {
     badge: 'FAQ',
     h1: 'Questions fréquentes',
     lede: "Financement, format, contenu : les réponses aux questions les plus courantes",
+    heroPrompt: "Comment financer une formation IA avec mon OPCO ?",
     ctaTitle: 'Une autre question ?',
     ctaSub: "Contactez-moi directement, je réponds sous 24 heures",
     ctaQuote: 'Demander un devis',
@@ -51,6 +53,7 @@ const CONTENT = {
     badge: 'FAQ',
     h1: 'Frequently asked questions',
     lede: "Funding, format, content: answers to the most common questions",
+    heroPrompt: "How can my company fund AI training?",
     ctaTitle: 'Another question?',
     ctaSub: "Contact me directly — I reply within 24 hours",
     ctaQuote: 'Get a quote',
@@ -111,22 +114,7 @@ const FAQ = () => {
         jsonLd={faqJsonLd}
       />
 
-      {/* Hero */}
-      <section className="relative py-14 sm:py-20 bg-secondary/40 overflow-hidden">
-        <div className="absolute inset-0 bg-dot-grid" />
-        <div className="relative max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 mb-5 rounded-full bg-primary/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary animate-fade-in-up">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            {t.badge}
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-6 animate-fade-in-up animate-delay-100">
-            {t.h1}
-          </h1>
-          <p className="text-xl text-muted-foreground animate-fade-in-up animate-delay-200">
-            {t.lede}
-          </p>
-        </div>
-      </section>
+      <PageHero badge={t.badge} title={t.h1} lede={t.lede} prompt={t.heroPrompt} hue={26} />
 
       {/* FAQ */}
       <section className="py-14 sm:py-24 bg-background">

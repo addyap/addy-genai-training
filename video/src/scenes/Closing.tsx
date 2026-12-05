@@ -1,7 +1,8 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { Stage } from "../Backdrop";
-import { Field } from "../Field";
+import { CANVAS } from "../../../src/components/home/heroCanvas.data";
+import { Aurora, Board } from "../Board";
 import { C, clamp, EASE_OUT, EASE_UI, FONT, type Copy } from "../brand";
 
 const rise = (frame: number, delay: number, dist = 40) => ({
@@ -66,14 +67,14 @@ export const Responsible: React.FC<{ copy: Copy }> = ({ copy }) => {
   );
 };
 
-/** End card. No prices: "sur devis". The five-point answer stays on screen above the name. */
+/** End card. No prices: "sur devis". The hero's finished canvas sits above the name. */
 export const EndCard: React.FC<{ copy: Copy }> = ({ copy }) => {
   const frame = useCurrentFrame();
   return (
     <Stage glowX={50}>
-      <Field lines={copy.answer} region={{ x: 560, y: 70, w: 800, h: 470 }} build={1} flow={60} ambient={500}
-        fade={interpolate(frame, [0, 24], [0, 1], { ...clamp, easing: EASE_UI })} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 600, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+      <Aurora frame={frame} opacity={0.55} />
+      <Board copy={CANVAS[copy.locale]} frame={frame} start={-400} cx={960} cy={300} scale={0.62} rotX={30} rotY={-8} rotZ={2}
+        opacity={interpolate(frame, [0, 24], [0, 1], { ...clamp, easing: EASE_UI })} />      <div style={{ position: "absolute", left: 0, right: 0, top: 600, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
         <div style={{ fontFamily: FONT.display, fontWeight: 800, fontSize: 104, letterSpacing: "-0.03em", color: C.white, ...rise(frame, 10) }}>Antony Addy</div>
         <div style={{ fontFamily: FONT.body, fontSize: 38, color: "rgba(255,255,255,0.82)", marginTop: 14, ...rise(frame, 16) }}>{copy.endRole}</div>
         <div style={{ fontFamily: FONT.body, fontSize: 30, color: "rgba(255,255,255,0.6)", marginTop: 12, ...rise(frame, 20) }}>{copy.endMeta}</div>

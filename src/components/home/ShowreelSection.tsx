@@ -17,7 +17,7 @@ const COPY = {
     play: 'Lire la vidéo',
     pause: 'Mettre la vidéo en pause',
     label: "Film de présentation des formations en IA générative d'Antony Addy",
-    credit: 'Film animé avec Remotion · particules en WebGL',
+    credit: 'Film animé avec Remotion · les mêmes composants que cette page',
   },
   en: {
     eyebrow: 'In 30 seconds',
@@ -26,7 +26,7 @@ const COPY = {
     play: 'Play the video',
     pause: 'Pause the video',
     label: "Showreel of Antony Addy's generative-AI training",
-    credit: 'Animated in Remotion · WebGL particles',
+    credit: 'Animated in Remotion · the same components as this page',
   },
 } satisfies Record<Locale, Record<string, string>>;
 

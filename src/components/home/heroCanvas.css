@@ -1,0 +1,146 @@
+/* The living canvas's tiles, agents' cursors and tile content. Shared by the site's hero
+   (HeroCanvas.tsx) and the Remotion film (video/src/Board.tsx), which turns the CSS
+   animations off and drives the same states frame by frame. Needs --ia-amber,
+   --ease-out-quart and --ease-out-expo from the host. */
+.hc-tile {
+  position: absolute;
+  border-radius: 16px;
+  transform: translateZ(var(--z));
+  background: #fbf9f4; color: hsl(230 40% 14%);
+  box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.06);
+  transition: opacity 300ms var(--ease-out-quart), background-color 400ms, box-shadow 600ms var(--ease-out-quart), scale 500ms var(--ease-out-expo);
+  animation: hcFloat 7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--z) * -0.09s);
+}
+@keyframes hcFloat { from { translate: 0 0; } to { translate: 0 -10px; } }
+.hc-body { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; transition: opacity 300ms; }
+.hc-dim {
+  position: absolute; left: -1px; top: -1px; translate: 0 -100%; z-index: 2;
+  padding: 2px 7px; border-radius: 5px 5px 0 0;
+  font: 600 10px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #fff; background: hsl(var(--hue) 65% 50%);
+  opacity: 0; transition: opacity 200ms; white-space: nowrap;
+}
+.hc-tile.is-idle { opacity: 0; scale: 0.94; }
+.hc-tile.is-wire {
+  background: hsl(var(--hue) 80% 60% / 0.06);
+  box-shadow: inset 0 0 0 1.5px hsl(var(--hue) 85% 72%), 0 0 40px -10px hsl(var(--hue) 85% 60% / 0.6);
+}
+.hc-tile.is-wire .hc-body { opacity: 0; }
+.hc-tile.is-wire .hc-dim { opacity: 1; }
+.hc-tile.is-fill { box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.85), 0 0 0 2px hsl(var(--hue) 85% 70%), 0 0 60px -10px hsl(var(--hue) 85% 60% / 0.8); }
+
+/* agents' cursors */
+.hc-cursor {
+  position: absolute; left: 0; top: 0; z-index: 4;
+  display: flex; align-items: flex-start; gap: 3px;
+  opacity: 0; pointer-events: none;
+  transition: transform 560ms cubic-bezier(0.5, 0, 0.15, 1), opacity 300ms;
+}
+.hc-cursor.is-fast { transition-duration: 300ms, 300ms; }
+.hc-cursor.is-on { opacity: 1; }
+.hc-cursor svg { fill: hsl(var(--hue) 75% 60%); stroke: #fff; stroke-width: 1.3; translate: -3px -3px; filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.4)); }
+.hc-cursor span { margin-top: 15px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; background: hsl(var(--hue) 65% 50%); white-space: nowrap; box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.5); }
+
+/* poster */
+.hc-art { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #2a1f5c 0%, #7b3b84 40%, #e07a7a 68%, #f6b26b 100%); color: #fff; }
+.hc-art .sun { position: absolute; left: 50%; bottom: 30%; width: 92px; height: 92px; margin-left: -46px; border-radius: 50%; background: #ffe2ad; box-shadow: 0 0 60px 10px rgb(255 200 140 / 0.55); }
+.hc-art .hill { position: absolute; left: -15%; right: -15%; bottom: 22%; height: 22%; border-radius: 50% 50% 0 0; background: #57306f; }
+.hc-art .sea { position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: #231a4c; }
+.hc-art .glint { position: absolute; left: 50%; height: 3px; border-radius: 2px; background: #ffe2ad; translate: -50% 0; }
+.hc-art .g1 { bottom: 16%; width: 46%; opacity: 0.8; } .hc-art .g2 { bottom: 10%; width: 30%; opacity: 0.55; } .hc-art .g3 { bottom: 5%; width: 16%; opacity: 0.35; }
+.hc-art .ttl { position: absolute; left: 16px; top: 16px; right: 16px; font: 800 30px/0.95 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.02em; text-transform: uppercase; }
+.hc-art .meta { position: absolute; left: 16px; top: 82px; font-size: 11px; font-weight: 600; opacity: 0.85; }
+.hc-art .noise { position: absolute; inset: 0; opacity: 0; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+/* email */
+.hc-email { padding: 14px 16px; font-size: 12.5px; line-height: 1.45; }
+.hc-email .f { display: flex; align-items: center; gap: 7px; padding-bottom: 7px; margin-bottom: 7px; border-bottom: 1px solid hsl(230 20% 50% / 0.14); color: hsl(230 15% 40%); }
+.hc-email .f b { color: hsl(230 40% 14%); }
+.hc-email .f.s { font-weight: 700; color: hsl(230 40% 14%); }
+.hc-email .ln { margin: 0 0 4px; }
+
+/* chart */
+.hc-chart { padding: 14px 18px; height: 100%; display: flex; flex-direction: column; }
+.hc-chart .ttl { font-weight: 700; font-size: 13px; }
+.hc-chart .bars { flex: 1; display: flex; align-items: flex-end; gap: 16px; padding: 14px 4px 18px; border-bottom: 1px solid hsl(230 20% 50% / 0.18); }
+.hc-chart .bar { position: relative; flex: 1; height: var(--h); border-radius: 7px 7px 2px 2px; background: linear-gradient(180deg, hsl(168 70% 48%), hsl(256 70% 58%)); transform-origin: bottom; }
+.hc-chart .bar:last-child { background: linear-gradient(180deg, hsl(26 95% 64%), hsl(330 75% 60%)); }
+.hc-chart .bar i { position: absolute; left: 50%; bottom: -18px; translate: -50% 0; font-style: normal; font-size: 10.5px; font-weight: 600; color: hsl(230 15% 45%); }
+
+/* slide */
+.hc-tile.is-slide:not(.is-wire) { background: linear-gradient(135deg, #3f2d96, #1b1846); color: #fff; }
+.hc-slide { padding: 18px 20px; }
+.hc-slide .kick { display: inline-flex; align-items: center; gap: 7px; font: 800 20px/1.1 "Bricolage Grotesque", system-ui, sans-serif; margin-bottom: 14px; }
+.hc-slide ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.hc-slide li { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; color: rgb(255 255 255 / 0.9); }
+.hc-slide li span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 800; color: #1b1846; background: hsl(var(--ia-amber)); }
+
+/* voice */
+.hc-tile.is-voice:not(.is-wire) { background: #131838; color: #fff; }
+.hc-voice { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 6px 12px; padding: 14px 16px; height: 100%; align-items: center; }
+.hc-voice .play { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #131838; background: hsl(var(--ia-amber)); box-shadow: 0 0 24px -4px hsl(26 95% 60% / 0.7); }
+.hc-voice .wave { display: flex; align-items: center; gap: 3px; height: 54px; }
+.hc-voice .wave i { flex: 1; height: var(--a); border-radius: 2px; background: linear-gradient(180deg, hsl(26 95% 66%), hsl(330 80% 62%)); }
+.hc-voice .lbl { grid-column: 1 / -1; font-size: 11px; font-weight: 600; color: rgb(255 255 255 / 0.6); }
+
+/* variants */
+.hc-variants { padding: 10px; height: 100%; display: flex; flex-direction: column; gap: 8px; }
+.hc-variants .grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.hc-variants .v { border-radius: 9px; }
+.hc-variants .v0 { background: radial-gradient(circle at 60% 60%, #ffe2ad 0 18%, transparent 19%), linear-gradient(180deg, #2a1f5c, #e07a7a 70%, #f6b26b); }
+.hc-variants .v1 { background: radial-gradient(circle at 35% 40%, #fff3 0 22%, transparent 23%), conic-gradient(from 200deg at 50% 60%, #4b2fa8, #c94f9b, #f6a96b, #4b2fa8); }
+.hc-variants .v2 { background: repeating-linear-gradient(135deg, #1f8f86 0 10px, #23a597 10px 20px), #1f8f86; box-shadow: inset 0 -40% 0 #0f3d4c; }
+.hc-variants .v3 { background: radial-gradient(circle at 70% 30%, #ffd08a 0 16%, transparent 17%), linear-gradient(160deg, #0f3d4c, #2b6f8f 50%, #f2a65a); }
+.hc-variants .lbl { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: hsl(330 60% 40%); background: hsl(330 80% 60% / 0.12); }
+
+/* sheet */
+.hc-sheet { padding: 12px 14px; font-size: 12px; }
+.hc-sheet .fx { display: flex; gap: 8px; padding: 6px 8px; margin-bottom: 9px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px hsl(230 20% 50% / 0.14); font: 500 11.5px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: nowrap; overflow: hidden; }
+.hc-sheet .fx i { font-weight: 700; color: hsl(152 45% 32%); }
+.hc-sheet .rows { border-radius: 6px; overflow: hidden; box-shadow: inset 0 0 0 1px hsl(230 20% 50% / 0.14); background: #fff; }
+.hc-sheet .r { display: grid; grid-template-columns: 1.3fr 1fr; border-bottom: 1px solid hsl(230 20% 50% / 0.1); }
+.hc-sheet .r > * { padding: 5px 9px; }
+.hc-sheet .r b { font-weight: 700; color: hsl(152 45% 26%); background: hsl(152 50% 45% / 0.1); border-left: 1px solid hsl(230 20% 50% / 0.1); }
+
+/* flow */
+.hc-flow { padding: 16px; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.hc-flow .line { display: grid; grid-template-columns: auto 1fr auto 1fr auto; align-items: center; gap: 6px; }
+.hc-flow .n { display: inline-flex; align-items: center; gap: 5px; padding: 7px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; background: #fff; box-shadow: 0 1px 2px rgb(17 23 49 / 0.08), inset 0 0 0 1px hsl(230 20% 50% / 0.14); white-space: nowrap; }
+.hc-flow .n.ai { color: #fff; background: hsl(256 60% 52%); box-shadow: 0 8px 20px -8px hsl(256 70% 50% / 0.8); }
+.hc-flow .w { position: relative; height: 2px; border-radius: 2px; background: hsl(256 50% 55% / 0.35); transform-origin: left; }
+.hc-flow .w i { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: hsl(var(--ia-amber)); box-shadow: 0 0 10px hsl(26 95% 60%); }
+.hc-flow .st { align-self: center; display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: hsl(152 45% 26%); background: hsl(152 50% 45% / 0.13); }
+.hc-flow .st .dot { width: 7px; height: 7px; border-radius: 50%; background: hsl(152 60% 40%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* content arriving (fill) */
+  .hc-tile.is-fill .hc-art { animation: hcResolve 1400ms cubic-bezier(0.3, 0, 0.2, 1) both; }
+  .hc-tile.is-fill .hc-art .noise { animation: hcNoise 1400ms cubic-bezier(0.3, 0, 0.2, 1) both; }
+  .hc-tile.is-fill .hc-email .f, .hc-tile.is-fill .hc-email .ln { animation: hcWrite 520ms var(--ease-out-quart) both; }
+  .hc-tile.is-fill .hc-email .f.s { animation-delay: 140ms; }
+  .hc-tile.is-fill .hc-email .ln { animation-delay: calc(300ms + var(--i) * 260ms); }
+  .hc-tile.is-fill .hc-chart .bar { animation: hcGrow 900ms var(--ease-out-expo) calc(var(--i) * 140ms) both; }
+  .hc-tile.is-fill .hc-slide .kick { animation: hcRise 500ms var(--ease-out-expo) both; }
+  .hc-tile.is-fill .hc-slide li { animation: hcRise 500ms var(--ease-out-expo) calc(250ms + var(--i) * 180ms) both; }
+  .hc-tile.is-fill .hc-variants .v { animation: hcResolve 1100ms cubic-bezier(0.3, 0, 0.2, 1) calc(var(--i) * 150ms) both; }
+  .hc-tile.is-fill .hc-sheet .r b { animation: hcCell 500ms var(--ease-out-quart) calc(300ms + var(--i) * 200ms) both; }
+  .hc-tile.is-fill .hc-flow .w { animation: hcWire 500ms var(--ease-out-quart) 100ms both; }
+  .hc-tile.is-fill .hc-flow .w2 { animation-delay: 500ms; }
+  .hc-tile.is-fill .hc-flow .st { animation: hcRise 500ms var(--ease-out-expo) 1000ms both; }
+  /* living once made */
+  .hc-tile:is(.is-fill, .is-done) .hc-voice .wave i { animation: hcWave 900ms ease-in-out calc(var(--i) * -70ms) infinite alternate; transform-origin: center; }
+  .hc-tile:is(.is-fill, .is-done) .hc-flow .w i { animation: hcPulse 1600ms ease-in-out infinite; }
+  .hc-tile:is(.is-fill, .is-done) .hc-flow .w2 i { animation-delay: 800ms; }
+  .hc-tile:is(.is-fill, .is-done) .hc-flow .st .dot { animation: hcBlink 1.6s ease-in-out infinite; }
+}
+@keyframes hcResolve { from { filter: blur(18px) saturate(0.3) brightness(1.2); } to { filter: none; } }
+@keyframes hcNoise { from { opacity: 1; } to { opacity: 0; } }
+@keyframes hcWrite { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hcGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes hcRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes hcCell { 0% { opacity: 0; background: hsl(256 70% 60% / 0.3); } 100% { opacity: 1; } }
+@keyframes hcWire { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hcWave { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
+@keyframes hcPulse { 0% { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes hcBlink { 50% { opacity: 0.35; } }

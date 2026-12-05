@@ -25,8 +25,8 @@ const Panel: React.FC<{ children: React.ReactNode; frame: number }> = ({ childre
 
 const ChatVisual: React.FC<{ frame: number; copy: Copy }> = ({ frame, copy }) => (
   <>
-    <div style={{ fontFamily: FONT.mono, fontSize: 26, color: "rgba(255,255,255,0.55)", marginBottom: 34 }}>&gt;_ {copy.prompt.slice(0, 34)}…</div>
-    {copy.answer.map((a, i) => (
+    <div style={{ fontFamily: FONT.mono, fontSize: 26, color: "rgba(255,255,255,0.55)", marginBottom: 34 }}>&gt;_ {copy.chatPrompt}</div>
+    {copy.chatAnswer.map((a, i) => (
       <div key={a} style={{ display: "flex", alignItems: "center", gap: 22, marginBottom: 26, fontFamily: FONT.body, fontSize: 38, color: C.white, ...rise(frame, 16 + i * 8, 20) }}>
         <span style={{ fontFamily: FONT.display, fontWeight: 700, fontSize: 30, color: C.amber, width: 36 }}>{i + 1}</span>
         {a}

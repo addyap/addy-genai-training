@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Button } from '../ui/button';
 import { useLocale, localizePath, type Locale } from '@/i18n';
-import { CONTACT_URL, whatsappUrl } from '@/lib/site';
+import { CONTACT_URL, asset, whatsappUrl } from '@/lib/site';
 
 /**
  * Signature hero — « De l'intention à l'intelligence ».
@@ -11,6 +11,10 @@ import { CONTACT_URL, whatsappUrl } from '@/lib/site';
  * of particles converges out of noise into an ordered "intelligence": the brand's
  * promise (turn a plain sentence into a reliable AI result) performed, not described.
  * Pure Canvas 2D, no dependencies. Fully degrades under prefers-reduced-motion.
+ *
+ * On capable desktops a 3D sculpture modelled in Blender (heroSculpture.ts) takes
+ * shape inside the constellation once the instruction is sent. It is loaded after
+ * first paint and never on phones; with reduced motion a still render stands in.
  */
 
 const HERO = {
@@ -61,6 +65,8 @@ const HeroSection = () => {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const typedRef = useRef<HTMLSpanElement>(null);
+  const sculptRef = useRef<HTMLCanvasElement>(null);
+  const posterRef = useRef<HTMLImageElement>(null);
 
   // Mutable animation state kept in refs so the rAF loop never re-renders React.
   const mouse = useRef({ tx: 0, ty: 0, x: 0, y: 0 });
@@ -342,12 +348,57 @@ const HeroSection = () => {
     };
   }, [t.prompt]);
 
+  // ---- 3D sculpture: desktop only, after first paint, never with reduced motion ----
+  useEffect(() => {
+    const canvas = sculptRef.current;
+    const poster = posterRef.current;
+    if (!canvas || !poster) return;
+    const desktop = window.matchMedia('(min-width: 821px)').matches;
+    if (!desktop) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const hasWebGL = (() => {
+      try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
+    })();
+    if (reduce || saveData || !hasWebGL) {
+      poster.src = asset('/3d/hero-core-poster.webp');
+      poster.onload = () => poster.parentElement?.classList.add('is-ready', 'is-still');
+      return;
+    }
+    let handle: { dispose: () => void } | undefined;
+    let cancelled = false;
+    const start = () => {
+      import('./heroSculpture')
+        .then(({ mountSculpture }) => mountSculpture({
+          canvas,
+          modelUrl: asset('/3d/hero-core.glb'),
+          pointer: () => mouse.current,
+          scroll: () => scroll.current,
+          warmth: () => warm.current.v,
+          onReady: () => canvas.parentElement?.classList.add('is-ready'),
+        }))
+        .then((h) => { if (cancelled) h.dispose(); else handle = h; })
+        .catch(() => { /* no 3D: the constellation alone still tells the story */ });
+    };
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    const id = idle ? idle(start, { timeout: 1500 }) : window.setTimeout(start, 600);
+    return () => {
+      cancelled = true;
+      if (!idle) clearTimeout(id);
+      handle?.dispose();
+    };
+  }, []);
+
   const warmOn = () => { warm.current.t = 1; };
   const warmOff = () => { warm.current.t = 0; };
 
   return (
     <section ref={stageRef} className="hero-stage">
       <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true" />
+      <div className="hero-sculpture" aria-hidden="true">
+        <canvas ref={sculptRef} />
+        <img ref={posterRef} alt="" decoding="async" />
+      </div>
 
       <div className="hero-content relative z-[3] w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
         <span className="hero-kicker hero-reveal">

@@ -26,3 +26,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Blender working files (regenerate with design/blender/hero_core.py)
+design/blender/out/

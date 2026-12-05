@@ -18,14 +18,16 @@ const SEOHead = ({
   description = "Formations en intelligence artificielle générative pour entreprises et indépendants, par un formateur professionnel d'adultes certifié d'État.",
   keywords = ["formation IA générative", "formateur intelligence artificielle", "ChatGPT entreprise", "formation ChatGPT", "prompt engineering", "IA France"],
   canonicalUrl,
-  ogImage = "/social-preview.png",
+  ogImage,
   jsonLd,
   robots = "index, follow"
 }: SEOHeadProps) => {
   const location = useLocation();
   const locale = getLocaleFromPath(location.pathname);
   const currentUrl = canonicalUrl || siteUrl(location.pathname);
-  const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
+  // Social card rendered in Remotion (video/src/SocialPreview.tsx), one per language.
+  const image = ogImage ?? (locale === 'en' ? '/social-preview-en.png' : '/social-preview.png');
+  const ogImageUrl = image.startsWith('http') ? image : `${SITE_URL}${image}`;
 
   // hreflang alternates: map the current route to both language URLs.
   const routeCanonical = canonicalPath(location.pathname); // '/', '/formations', …

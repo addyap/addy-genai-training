@@ -69,7 +69,7 @@ const ShowreelSection = () => {
     <section className="relative py-12 sm:py-20 bg-ia-navy text-white overflow-hidden">
       <div className="absolute inset-0 bg-dot-grid-dark" />
       <div className="motion-drift absolute -bottom-32 -right-24 h-[28rem] w-[28rem] rounded-full bg-primary/25 blur-3xl" />
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading eyebrow={t.eyebrow} title={t.title} description={t.desc} light />
 
         <div className="showreel-frame" data-reveal>

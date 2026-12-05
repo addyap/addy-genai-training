@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, BadgeCheck, MapPin, MonitorSmartphone, Languages } from 'lucide-react';
 import { Button } from '../ui/button';
 import { useLocale, localizePath, type Locale } from '@/i18n';
-import { CONTACT_URL, whatsappUrl } from '@/lib/site';
+import { CONTACT_URL } from '@/lib/site';
 import HeroCanvas, { HeroPrompt } from './HeroCanvas';
 import { CANVAS } from './heroCanvas.data';
 
@@ -26,11 +26,9 @@ const HERO = {
     subB: " avec l'IA générative — ",
     subJargon: 'sans jargon',
     subC: ', sur vos propres cas d’usage.',
-    meta: "Formateur certifié d'État · Fréjus · Cannes · présentiel & distanciel · en français ou en anglais",
+    meta: ["Formateur certifié d'État", 'Fréjus · Cannes', 'Présentiel & distanciel', 'Français ou anglais'],
     quote: 'Demander un devis',
     seeTraining: 'Voir les formations',
-    whatsapp: 'Une question ? WhatsApp',
-    newTab: " (s'ouvre dans un nouvel onglet)",
   },
   en: {
     kicker: '03 · Generative AI · Antony Addy',
@@ -42,13 +40,13 @@ const HERO = {
     subB: ' result with generative AI — ',
     subJargon: 'no jargon',
     subC: ', on your own real use cases.',
-    meta: 'State-certified trainer · Fréjus · Cannes · on-site & remote · in French or English',
+    meta: ['State-certified trainer', 'Fréjus · Cannes', 'On-site & remote', 'French or English'],
     quote: 'Get a quote',
     seeTraining: 'See the training',
-    whatsapp: 'A question? WhatsApp',
-    newTab: ' (opens in a new tab)',
   },
-} satisfies Record<Locale, Record<string, string>>;
+} satisfies Record<Locale, Record<string, string | string[]>>;
+
+const META_ICONS = [BadgeCheck, MapPin, MonitorSmartphone, Languages];
 
 const HeroSection = () => {
   const locale = useLocale();
@@ -74,29 +72,30 @@ const HeroSection = () => {
           {t.kicker}
         </span>
 
-        <h1 className="hero-head mt-6 text-white">
+        <h1 className="hero-head mt-5 text-white">
           <span className="line"><span>{t.head1}</span></span>
           <span className="line"><span>{t.head2a}<span className="hero-grad">{t.head2b}</span></span></span>
         </h1>
 
-        <div className="hero-reveal hero-prompt-wrap mt-8">
+        <div className="hero-reveal hero-prompt-wrap mt-6">
           <HeroPrompt label={canvas.promptLabel} prompt={prompt} />
         </div>
 
-        <p className="hero-sub hero-reveal mt-6 max-w-[46ch] text-lg sm:text-xl text-white/80 leading-relaxed">
+        <p className="hero-sub hero-reveal mt-5 max-w-[46ch] text-base sm:text-lg text-white/80 leading-relaxed">
           {t.subA}
           <b className="font-semibold text-white">{t.subFiable}</b>{t.subB}
           <b className="font-semibold text-white">{t.subJargon}</b>{t.subC}
         </p>
 
-        <p
-          className="hero-meta hero-reveal mt-4 max-w-[52ch] text-sm text-white/60"
-        >
-          {t.meta}
-        </p>
+        <ul className="hero-meta hero-reveal mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[0.8rem] text-white/65">
+          {t.meta.map((m, i) => {
+            const Icon = META_ICONS[i];
+            return <li key={m} className="inline-flex items-center gap-1.5"><Icon className="h-3.5 w-3.5 text-[hsl(var(--ia-amber))]" aria-hidden="true" />{m}</li>;
+          })}
+        </ul>
 
-        {/* One primary action; training is the secondary path; WhatsApp a quiet direct line */}
-        <div className="hero-cta hero-reveal mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-4 items-stretch sm:items-center">
+        {/* One primary action; training is the secondary path (WhatsApp lives in the header and the closing CTA) */}
+        <div className="hero-cta hero-reveal mt-7 flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-4 items-stretch sm:items-center">
           <a href={CONTACT_URL} onClick={handleNavClick}>
             <Button size="lg" className="w-full sm:w-auto text-base">
               {t.quote}
@@ -114,16 +113,6 @@ const HeroSection = () => {
             </Button>
           </Link>
 
-          <a
-            href={whatsappUrl(locale)}
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            className="inline-flex items-center justify-center gap-2 rounded-full py-2 text-sm font-medium text-white/75 transition-colors duration-fast hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-          >
-            <MessageCircle className="h-4 w-4 text-green-400" aria-hidden="true" />
-            {t.whatsapp}
-            <span className="sr-only">{t.newTab}</span>
-          </a>
         </div>
         </div>
 

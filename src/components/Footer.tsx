@@ -127,7 +127,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3 text-white/70">
                 <MapPin className="h-4 w-4 text-[#f6a463] shrink-0" />
-                <span>Fréjus, France</span>
+                <span>Fréjus · Cannes, France</span>
               </li>
             </ul>
           </div>

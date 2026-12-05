@@ -14,19 +14,19 @@ const PILLAR_TONES = ['bg-primary/10 text-primary', 'bg-warm/20 text-warm-deep',
 const CONTENT = {
   fr: {
     seoTitle: 'Formation IA Générative en Entreprise | Antony Addy',
-    seoDesc: "Formations pratiques en IA générative (ChatGPT, Claude, Copilot) pour entreprises et indépendants, par un formateur certifié d'État — en français ou en anglais.",
-    keywords: ["formation IA générative", "formation ChatGPT entreprise", "formateur intelligence artificielle", "prompt engineering formation", "Copilot formation", "formation IA responsable", "formation IA RGPD", "formation IA OPCO", "formation IA Fréjus", "formation IA en anglais", "formation IA bilingue"],
+    seoDesc: "Formations pratiques en IA générative (ChatGPT, Claude, Gemini, Perplexity) pour entreprises et indépendants, par un formateur certifié d'État — en français ou en anglais.",
+    keywords: ["formation IA générative", "formation ChatGPT entreprise", "formateur intelligence artificielle", "prompt engineering formation", "formation Gemini", "formation IA responsable", "formation IA RGPD", "formation AI Act", "formation IA OPCO", "formation IA Fréjus", "formation IA Cannes", "formation IA en anglais", "formation IA bilingue"],
     pillarsEyebrow: 'Compétences',
     pillarsTitle: 'Quatre compétences clés, quatre usages concrets',
     pillarsDesc: "Chaque formation part d'un besoin réel : gagner du temps, produire plus vite, décider mieux",
     pillars: [
-      { title: "IA conversationnelle & prompt engineering", description: "Utiliser ChatGPT, Claude ou Gemini efficacement : formuler les bonnes consignes, structurer un échange et obtenir des résultats fiables pour la rédaction, l'organisation du travail et l'aide à la décision.", link: { to: "/diagnostic", label: "Faire le diagnostic IA responsable" } },
-      { title: "Création visuelle par IA", description: "Générer des images et des vidéos avec des outils comme Midjourney, DALL·E ou Sora pour la communication, le marketing et la création de contenu, sans compétences graphiques préalables.", link: { to: "/ressources#prompt-visuel", label: "Guide : bien prompter le visuel" } },
-      { title: "Automatisation & agents IA", description: "Connecter l'IA à vos outils du quotidien pour automatiser les tâches répétitives — tri d'emails, comptes rendus, veille, reporting — grâce à des agents simples à mettre en place.", link: { to: "/ressources#automatisation", label: "Guide : identifier une tâche à automatiser" } },
-      { title: "IA intégrée à la bureautique", description: "Exploiter Copilot (Microsoft 365) ou Gemini (Google Workspace) directement dans Word, Excel, Outlook ou Docs pour rédiger, synthétiser et analyser plus vite.", link: { to: "/ressources#bureautique", label: "Bibliothèque de prompts" } },
+      { title: "IA conversationnelle & prompt engineering", description: "Utiliser ChatGPT, Claude, Gemini, Grok ou Perplexity efficacement : formuler les bonnes consignes, structurer un échange et obtenir des résultats fiables pour la rédaction, la recherche, l'organisation du travail et l'aide à la décision.", link: { to: "/diagnostic", label: "Faire le diagnostic IA responsable" } },
+      { title: "Création visuelle par IA", description: "Générer des images, des vidéos et des voix off avec des outils comme Google Flow, ElevenLabs, ChatGPT, Grok Imagine ou Canva pour la communication, le marketing et la création de contenu, sans compétences graphiques préalables.", link: { to: "/ressources#prompt-visuel", label: "Guide : bien prompter le visuel" } },
+      { title: "Automatisation & agents IA", description: "Connecter l'IA à vos outils du quotidien pour automatiser les tâches répétitives — tri d'emails, comptes rendus, veille, reporting — grâce à des agents IA, des plus simples jusqu'aux agents conçus avec Claude Code.", link: { to: "/ressources#automatisation", label: "Guide : identifier une tâche à automatiser" } },
+      { title: "IA intégrée à la bureautique", description: "Exploiter Gemini (Google Workspace) ou Copilot (Microsoft 365) directement dans vos documents, et créer présentations et documents avec Gamma.app, pour rédiger, synthétiser et analyser plus vite.", link: { to: "/ressources#bureautique", label: "Bibliothèque de prompts" } },
     ],
     responsibleTitle: 'Un cadre responsable, à chaque formation',
-    responsibleBody: "Risques éthiques et juridiques, protection des données personnelles (RGPD), fiabilité des réponses générées : chaque module intègre un temps dédié pour développer un regard critique et un usage sécurisé de l'IA, pas seulement sa prise en main technique.",
+    responsibleBody: "Risques éthiques et juridiques, protection des données personnelles (RGPD), AI Act européen, fiabilité des réponses générées : chaque module intègre un temps dédié pour développer un regard critique et un usage sécurisé de l'IA, pas seulement sa prise en main technique.",
     responsibleCta: "Évaluer la maturité IA responsable de mon organisation",
     moreCta: 'Découvrir le détail des formations',
     audienceEyebrow: 'Pour qui',
@@ -39,14 +39,14 @@ const CONTENT = {
     soloBody: "Gagnez du temps et de la clarté dans votre activité : apprenez à utiliser l'IA générative pour la rédaction, la création de contenu et l'organisation, avec un accompagnement individuel adapté à votre métier.",
     soloFoot: 'Sessions individuelles, en visio ou en présentiel →',
     journeyBadge: 'Mon parcours',
-    journeyQuote: "« J'utilise l'intelligence artificielle générative au quotidien dans mon activité de formateur — préparation de supports, automatisation de tâches administratives, création de contenus pédagogiques. »",
-    journeyBody: "Je lance aujourd'hui une offre de formation dédiée pour transmettre ces usages concrets, avec la même exigence pédagogique que j'applique depuis 2017 comme Formateur Professionnel d'Adultes certifié d'État, d'abord en anglais professionnel puis en SAP.",
+    journeyQuote: "« J'utilise l'intelligence artificielle générative au quotidien dans mon activité de formateur — préparation de supports, automatisation de tâches, création de contenus et d'outils pédagogiques. »",
+    journeyBody: "Depuis 2023, je forme équipes et indépendants à ces usages concrets, avec l'exigence pédagogique d'un Formateur Professionnel d'Adultes certifié depuis 2017, qui accompagne entreprises et indépendants depuis plus de 20 ans.",
     journeyCta: 'En savoir plus sur mon parcours',
     year2017: "Formateur Professionnel d'Adultes certifié d'État",
-    year2026: "Lancement de l'offre IA générative",
+    year2023: "Premières formations en IA générative",
     worksEyebrow: 'Réalisations',
     worksTitle: "Des plateformes que j'ai conçues avec l'IA",
-    worksDesc: "La meilleure preuve de ce que l'IA générative permet : ces plateformes d'apprentissage de l'anglais, je les ai imaginées, développées et mises en ligne moi-même, en m'appuyant sur l'IA.",
+    worksDesc: "La meilleure preuve de ce que l'IA générative permet : ces plateformes d'apprentissage de l'anglais, dont ma suite Fluentory, je les ai imaginées, développées et mises en ligne moi-même, en m'appuyant sur l'IA.",
     discover: 'Découvrir le site',
     ctaTitle: "Prêt à passer à l'action avec l'IA générative ?",
     ctaSub: "Discutons de vos besoins et construisons ensemble un programme de formation sur mesure",
@@ -55,19 +55,19 @@ const CONTENT = {
   },
   en: {
     seoTitle: 'Generative AI Training for Business | Antony Addy',
-    seoDesc: "Practical generative-AI training (ChatGPT, Claude, Copilot) for companies and independent professionals, by a state-certified trainer — in French or English.",
-    keywords: ["generative AI training", "ChatGPT training for business", "AI trainer France", "prompt engineering training", "Copilot training", "responsible AI training", "AI GDPR training", "bilingual AI trainer", "generative AI training in English", "corporate AI workshop France"],
+    seoDesc: "Practical generative-AI training (ChatGPT, Claude, Gemini, Perplexity) for companies and independent professionals, by a state-certified trainer — in French or English.",
+    keywords: ["generative AI training", "ChatGPT training for business", "AI trainer France", "prompt engineering training", "Gemini training", "responsible AI training", "AI GDPR training", "EU AI Act training", "bilingual AI trainer", "generative AI training in English", "corporate AI workshop France", "AI training Cannes"],
     pillarsEyebrow: 'Skills',
     pillarsTitle: 'Four key skills, four concrete uses',
     pillarsDesc: "Every course starts from a real need: save time, produce faster, decide better",
     pillars: [
-      { title: "Conversational AI & prompt engineering", description: "Use ChatGPT, Claude or Gemini effectively: write the right instructions, structure an exchange and get reliable results for writing, organising work and supporting decisions.", link: { to: "/diagnostic", label: "Take the responsible-AI check" } },
-      { title: "AI visual creation", description: "Generate images and videos with tools like Midjourney, DALL·E or Sora for communication, marketing and content creation — no prior design skills required.", link: { to: "/ressources#prompt-visuel", label: "Guide: prompting visuals well" } },
-      { title: "Automation & AI agents", description: "Connect AI to your everyday tools to automate repetitive tasks — email triage, meeting notes, monitoring, reporting — with simple agents that are easy to set up.", link: { to: "/ressources#automatisation", label: "Guide: spot a task to automate" } },
-      { title: "AI inside your office suite", description: "Put Copilot (Microsoft 365) or Gemini (Google Workspace) to work right inside Word, Excel, Outlook or Docs to write, summarise and analyse faster.", link: { to: "/ressources#bureautique", label: "Prompt library" } },
+      { title: "Conversational AI & prompt engineering", description: "Use ChatGPT, Claude, Gemini, Grok or Perplexity effectively: write the right instructions, structure an exchange and get reliable results for writing, research, organising work and supporting decisions.", link: { to: "/diagnostic", label: "Take the responsible-AI check" } },
+      { title: "AI visual creation", description: "Generate images, videos and voice-overs with tools like Google Flow, ElevenLabs, ChatGPT, Grok Imagine or Canva for communication, marketing and content creation — no prior design skills required.", link: { to: "/ressources#prompt-visuel", label: "Guide: prompting visuals well" } },
+      { title: "Automation & AI agents", description: "Connect AI to your everyday tools to automate repetitive tasks — email triage, meeting notes, monitoring, reporting — with AI agents, from simple ones to agents built with Claude Code.", link: { to: "/ressources#automatisation", label: "Guide: spot a task to automate" } },
+      { title: "AI inside your office suite", description: "Put Gemini (Google Workspace) or Copilot (Microsoft 365) to work right inside your documents, and build presentations and documents with Gamma.app, to write, summarise and analyse faster.", link: { to: "/ressources#bureautique", label: "Prompt library" } },
     ],
     responsibleTitle: 'A responsible framework, in every course',
-    responsibleBody: "Ethical and legal risks, personal-data protection (GDPR), the reliability of generated answers: every module sets aside dedicated time to build a critical eye and safe, secure AI use — not just the technical how-to.",
+    responsibleBody: "Ethical and legal risks, personal-data protection (GDPR), the EU AI Act, the reliability of generated answers: every module sets aside dedicated time to build a critical eye and safe, secure AI use — not just the technical how-to.",
     responsibleCta: "Assess my organisation's responsible-AI maturity",
     moreCta: 'See the training in detail',
     audienceEyebrow: 'Who it’s for',
@@ -80,14 +80,14 @@ const CONTENT = {
     soloBody: "Gain time and clarity in your work: learn to use generative AI for writing, content creation and organisation, with one-to-one coaching tailored to your field.",
     soloFoot: 'One-to-one sessions, online or in person →',
     journeyBadge: 'My background',
-    journeyQuote: "“I use generative AI every day in my work as a trainer — preparing materials, automating admin tasks, creating teaching content.”",
-    journeyBody: "I'm now launching a dedicated training offer to pass on these concrete uses, with the same teaching standards I've applied since 2017 as a state-certified adult-education trainer, first in business English and then in SAP.",
+    journeyQuote: "“I use generative AI every day in my work as a trainer — preparing materials, automating tasks, creating teaching content and tools.”",
+    journeyBody: "Since 2023 I've been training teams and independent professionals in these concrete uses, with the teaching standards of an adult-education trainer certified since 2017, who has supported businesses for over 20 years.",
     journeyCta: 'More about my background',
     year2017: "State-certified adult-education trainer",
-    year2026: "Launch of the generative-AI offer",
+    year2023: "First generative-AI training",
     worksEyebrow: 'Work',
     worksTitle: "Platforms I built with AI",
-    worksDesc: "The best proof of what generative AI makes possible: these English-learning platforms — I imagined, built and shipped them myself, with the help of AI.",
+    worksDesc: "The best proof of what generative AI makes possible: these English-learning platforms, including my Fluentory suite — I imagined, built and shipped them myself, with the help of AI.",
     discover: 'Visit the site',
     ctaTitle: "Ready to take action with generative AI?",
     ctaSub: "Let's talk through your needs and build a tailor-made training programme together",
@@ -99,7 +99,7 @@ const CONTENT = {
 const buildJsonLd = (locale: Locale) => ({
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
-  "name": "Antony Addy — Formation IA Générative",
+  "name": locale === 'en' ? "Antony Addy — Generative AI Training" : "Antony Addy — Formation IA Générative",
   "description": locale === 'en'
     ? "Generative-AI training for companies and independent professionals, delivered in French or English"
     : "Formations en intelligence artificielle générative pour entreprises et indépendants, animées en français ou en anglais",
@@ -117,7 +117,7 @@ const buildJsonLd = (locale: Locale) => ({
     "postalCode": "83600",
     "addressCountry": "FR"
   },
-  "areaServed": ["France"],
+  "areaServed": ["France", "Var", "Alpes-Maritimes"],
   "serviceType": "Formation IA Générative",
   "availableLanguage": ["fr", "en"],
   "inLanguage": locale,
@@ -275,8 +275,8 @@ const Home = () => {
                 <div className="font-display text-5xl font-bold text-gradient mb-2">2017</div>
                 <p className="text-sm text-muted-foreground">{t.year2017}</p>
                 <div className="h-px bg-border my-6" />
-                <div className="font-display text-5xl font-bold text-gradient-warm mb-2">2026</div>
-                <p className="text-sm text-muted-foreground">{t.year2026}</p>
+                <div className="font-display text-5xl font-bold text-gradient-warm mb-2">2023</div>
+                <p className="text-sm text-muted-foreground">{t.year2023}</p>
               </div>
             </div>
           </div>

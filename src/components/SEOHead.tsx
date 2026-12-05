@@ -35,9 +35,9 @@ const SEOHead = ({
   const defaultJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Antony Addy — Formation IA Générative",
+    "name": locale === 'en' ? "Antony Addy — Generative AI Training" : "Antony Addy — Formation IA Générative",
     "url": SITE_URL,
-    "inLanguage": "fr",
+    "inLanguage": locale,
     "author": PERSON_REF,
     "publisher": BUSINESS_REF
   };
@@ -68,10 +68,10 @@ const SEOHead = ({
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content="Antony Addy — Formateur en IA Générative" />
-      <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'fr_FR'} />
+      <meta property="og:locale" content={locale === 'en' ? 'en_GB' : 'fr_FR'} />
       {locale === 'en'
         ? <meta property="og:locale:alternate" content="fr_FR" />
-        : <meta property="og:locale:alternate" content="en_US" />}
+        : <meta property="og:locale:alternate" content="en_GB" />}
       <meta property="og:site_name" content="Antony Addy — Formation IA Générative" />
 
       {/* Twitter Card */}

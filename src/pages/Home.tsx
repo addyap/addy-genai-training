@@ -4,6 +4,8 @@ import SEOHead from '../components/SEOHead';
 import HeroSection from '../components/home/HeroSection';
 import ShowreelSection from '../components/home/ShowreelSection';
 import SectionHeading from '../components/SectionHeading';
+import SkillDemo from '../components/SkillDemo';
+import CtaComposer from '../components/CtaComposer';
 import { Button } from '../components/ui/button';
 import { getCreations } from '../lib/creations';
 import { useLocale, localizePath, useT, type Locale } from '@/i18n';
@@ -53,6 +55,12 @@ const CONTENT = {
     ctaSub: "Discutons de vos besoins et construisons ensemble un programme de formation sur mesure",
     ctaQuote: 'Demander un devis',
     ctaWhatsApp: 'Consultation WhatsApp',
+    ctaIdeas: [
+      "Former mon équipe commerciale à rédiger avec l'IA",
+      'Un atelier IA responsable pour notre comité de direction',
+      'Automatiser nos comptes rendus de réunion',
+      'Apprendre à créer nos visuels avec l’IA',
+    ],
   },
   en: {
     seoTitle: 'Generative AI Training for Business | Antony Addy',
@@ -94,6 +102,12 @@ const CONTENT = {
     ctaSub: "Let's talk through your needs and build a tailor-made training programme together",
     ctaQuote: 'Get a quote',
     ctaWhatsApp: 'WhatsApp consultation',
+    ctaIdeas: [
+      'Train my sales team to write with AI',
+      'A responsible-AI workshop for our leadership team',
+      'Automate our meeting notes',
+      'Learn to create our visuals with AI',
+    ],
   },
 } satisfies Record<Locale, unknown>;
 
@@ -163,11 +177,11 @@ const Home = () => {
                   className="card-surface relative overflow-hidden p-6 sm:p-8"
                   data-reveal
                 >
-                  <span className="index-numeral absolute top-4 right-6 select-none" aria-hidden="true" data-index={String(index + 1).padStart(2, '0')} />
-                  <div className={`relative flex h-12 w-12 items-center justify-center rounded-xl mb-5 ${PILLAR_TONES[index]}`}>
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="relative font-display text-lg font-semibold text-foreground mb-3 pr-10">{pillar.title}</h3>
+                  <SkillDemo kind={index as 0 | 1 | 2 | 3} />
+                  <h3 className="relative flex items-center gap-2.5 font-display text-lg font-semibold text-foreground mb-3 pr-10">
+                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${PILLAR_TONES[index]}`}><Icon className="h-4 w-4" /></span>
+                    {pillar.title}
+                  </h3>
                   <p className="relative text-muted-foreground text-sm leading-relaxed">{pillar.description}</p>
                   {pillar.link && (
                     <Link to={lp(pillar.link.to)} className="relative mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
@@ -336,18 +350,16 @@ const Home = () => {
           <p className="text-xl mb-8 text-white/85">
             {t.ctaSub}
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={CONTACT_URL} onClick={handleNavClick}>
-              <Button size="lg" className="bg-white text-primary hover:bg-white/90 shadow-none">
-                {t.ctaQuote}
-              </Button>
-            </a>
-            <a href={whatsappUrl(locale)} target="_blank" rel="noopener noreferrer nofollow" className="inline-block">
-              <Button variant="outline" size="lg" className="border-white/30 text-white bg-white/10 hover:bg-white hover:text-primary backdrop-blur-sm">
-                {t.ctaWhatsApp}
-              </Button>
-            </a>
-          </div>
+          <CtaComposer ideas={t.ctaIdeas} label={t.ctaQuote} href={CONTACT_URL} onClick={handleNavClick} />
+          <a
+            href={whatsappUrl(locale)}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white"
+          >
+            {t.ctaWhatsApp}
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
       </section>
     </div>

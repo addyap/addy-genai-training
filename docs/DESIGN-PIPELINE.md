@@ -3,22 +3,19 @@
 The home page's signature assets are generated from code, so they can be re-made,
 retuned or translated without hand work. Motion follows [MOTION.md](MOTION.md).
 
-## 1. Hero: the studio (DOM, no canvas)
+## 1. Hero: the living canvas (DOM, no canvas element)
 
-`src/components/home/HeroStudio.tsx` performs the hero's promise beside the copy: one
-everyday sentence types into a prompt, and the studio designs its answer live. An "IA"
-cursor lays the document out as outlined blocks tagged with their real measurements,
-writes into them word by word (skeleton bars sit on the true line positions, so
-nothing reflows), then checks the result (sources, real word count). The stage takes
-each use case's hue through the registered `--hue` custom property.
+`src/components/home/HeroCanvas.tsx` puts a tilted 3D board beside the copy, in a slow
+aurora. Four AI agents (text, visuals, data, voice & flows) build eight pieces of work at
+once: each starts as a measured wireframe, its agent's cursor draws the frame, then the
+content arrives (a poster resolves out of noise, bars grow, lines write, a waveform moves).
+The prompt box under the headline (`HeroPrompt`) types each instruction as it starts; once
+the board is full, pieces are remade one at a time. The board follows the pointer.
 
-- Content lives in `src/components/home/heroStudio.data.ts`: one use case per team, both
-  languages. Keep FR and EN in step, the examples modest and plausible, and the artifacts
-  short enough to fit the sheet (`.studio-paper` min-height).
-- All of it is real text: the prerender shows the first case finished, screen readers get
-  the instruction and result as text, and the clock pauses off screen or in a hidden tab.
-- Reduced motion: each case is shown finished; return visit in the same session: the first
-  case opens finished, then the cycle carries on.
+- Content and layout live in `src/components/home/heroCanvas.data.ts` (board 940×720,
+  both languages). Keep FR and EN in step and the content modest (no invented results).
+- All real DOM text: the prerender shows the finished board; reduced motion shows it still;
+  remaking pauses off screen and in hidden tabs.
 
 ## 2. Showreel and social cards (Remotion)
 

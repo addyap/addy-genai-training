@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, ArrowRight, RotateCcw } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import PageHero from '../components/PageHero';
 import { Button } from '../components/ui/button';
 import { useLocale, localizePath, useT, type Locale } from '@/i18n';
 import { CONTACT_URL, BUSINESS_REF } from '@/lib/site';
@@ -20,6 +21,7 @@ const CONTENT = {
     badge: 'Diagnostic',
     h1: "Où en est votre organisation sur l'IA responsable ?",
     lede: "6 questions, 2 minutes, résultat immédiat — rien n'est envoyé ni conservé, tout se passe dans votre navigateur",
+    heroPrompt: "Évalue notre usage de l'IA en 6 questions.",
     seeResult: 'Voir mon résultat',
     answerAll: 'Répondez aux 6 questions pour débloquer votre résultat',
     restart: 'Refaire le diagnostic',
@@ -44,6 +46,7 @@ const CONTENT = {
     badge: 'Check',
     h1: "Where does your organisation stand on responsible AI?",
     lede: "6 questions, 2 minutes, immediate result — nothing is sent or stored, everything happens in your browser",
+    heroPrompt: "Assess how we use AI, in 6 questions.",
     seeResult: 'See my result',
     answerAll: 'Answer all 6 questions to unlock your result',
     restart: 'Retake the check',
@@ -102,21 +105,7 @@ const Diagnostic = () => {
         jsonLd={diagnosticJsonLd}
       />
 
-      <section className="relative py-14 sm:py-20 bg-warm/5 overflow-hidden">
-        <div className="absolute inset-0 bg-dot-grid" />
-        <div className="relative max-w-3xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 mb-5 rounded-full bg-warm/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-warm-deep animate-fade-in-up">
-            <span className="h-1.5 w-1.5 rounded-full bg-warm" />
-            {t.badge}
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-6 animate-fade-in-up animate-delay-100">
-            {t.h1}
-          </h1>
-          <p className="text-xl text-muted-foreground animate-fade-in-up animate-delay-200">
-            {t.lede}
-          </p>
-        </div>
-      </section>
+      <PageHero badge={t.badge} title={t.h1} lede={t.lede} prompt={t.heroPrompt} hue={330} />
 
       <section className="py-14 sm:py-20 bg-background">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

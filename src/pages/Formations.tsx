@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { MessageSquare, ImageIcon, Workflow, FileSpreadsheet, ShieldCheck, ArrowRight, CheckCircle2, Building2, Laptop, Target } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import PageHero from '../components/PageHero';
+import SkillDemo from '../components/SkillDemo';
 import SectionHeading from '../components/SectionHeading';
 import { Button } from '../components/ui/button';
 import { useLocale, localizePath, useT, type Locale } from '@/i18n';
@@ -18,6 +20,7 @@ const CONTENT = {
     badge: 'Programme',
     h1: 'Des formations IA générative pour un usage concret, immédiat',
     lede: 'Quatre compétences, adaptables à vos outils, votre secteur et votre niveau de départ',
+    heroPrompt: "Quelle formation IA pour mon équipe, sur nos propres outils ?",
     certified: "Formateur Professionnel d'Adultes certifié d'État depuis 2017",
     heroCta: 'Construire mon programme de formation',
     ableTo: 'Être capable de :',
@@ -68,6 +71,7 @@ const CONTENT = {
     badge: 'Programme',
     h1: 'Generative-AI training for concrete, immediate use',
     lede: 'Four skills, adaptable to your tools, your sector and your starting level',
+    heroPrompt: "Which AI training fits my team, on our own tools?",
     certified: "State-certified adult-education trainer since 2017",
     heroCta: 'Build my training programme',
     ableTo: 'You will be able to:',
@@ -163,34 +167,15 @@ const Formations = () => {
         jsonLd={buildJsonLd(locale, t)}
       />
 
-      {/* Hero */}
-      <section className="relative py-14 sm:py-24 bg-ia-navy text-white overflow-hidden">
-        <div className="absolute inset-0 bg-dot-grid-dark" />
-        <div className="motion-drift absolute -top-24 -right-24 h-96 w-96 rounded-full bg-primary/25 blur-3xl" />
-        <div className="relative max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 mb-5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/80 animate-fade-in-up">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            {t.badge}
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold mb-6 animate-fade-in-up animate-delay-100">
-            {t.h1}
-          </h1>
-          <p className="text-xl text-white/75 mb-4 animate-fade-in-up animate-delay-200">
-            {t.lede}
-          </p>
-          <p className="text-sm text-white/55 mb-8 animate-fade-in-up animate-delay-200">
-            {t.certified}
-          </p>
-          <div className="animate-fade-in-up animate-delay-300">
-            <a href={CONTACT_URL} onClick={handleNavClick}>
-              <Button size="lg" className="whitespace-normal text-center h-auto py-3">
-                {t.heroCta}
-                <ArrowRight className="h-4 w-4 shrink-0" />
-              </Button>
-            </a>
-          </div>
-        </div>
-      </section>
+      <PageHero badge={t.badge} title={t.h1} lede={t.lede} prompt={t.heroPrompt} hue={256}>
+        <p className="text-sm text-white/55 mb-8">{t.certified}</p>
+        <a href={CONTACT_URL} onClick={handleNavClick}>
+          <Button size="lg" className="whitespace-normal text-center h-auto py-3">
+            {t.heroCta}
+            <ArrowRight className="h-4 w-4 shrink-0" />
+          </Button>
+        </a>
+      </PageHero>
 
       {/* Services detail */}
       <section className="py-14 sm:py-24 bg-background">
@@ -204,11 +189,11 @@ const Formations = () => {
                   className="card-surface relative overflow-hidden p-6 sm:p-8"
                   data-reveal
                 >
-                  <span className="index-numeral absolute top-4 right-6 select-none" aria-hidden="true" data-index={String(index + 1).padStart(2, '0')} />
-                  <div className={`relative flex h-12 w-12 items-center justify-center rounded-xl mb-5 ${SERVICE_TONES[index]}`}>
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h2 className="relative font-display text-xl font-semibold text-foreground mb-2 pr-10">{service.title}</h2>
+                  <SkillDemo kind={index as 0 | 1 | 2 | 3} />
+                  <h2 className="relative flex items-center gap-2.5 font-display text-xl font-semibold text-foreground mb-2">
+                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${SERVICE_TONES[index]}`}><Icon className="h-4 w-4" /></span>
+                    {service.title}
+                  </h2>
                   <p className="relative text-muted-foreground mb-6">{service.description}</p>
                   <p className="relative text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">{t.ableTo}</p>
                   <ul className="relative space-y-2.5">

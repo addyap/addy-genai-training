@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { Suspense, useEffect, useRef, type ReactNode } from "react";
+import DesignLayer from "./components/DesignLayer";
 import { useReveal } from "./hooks/use-reveal";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -70,6 +71,7 @@ const App = () => {
         <Toaster />
         <Sonner />
         <Analytics />
+        <DesignLayer />
         <SkipToContent />
         <ScrollToTop />
         <div className="min-h-screen flex flex-col">

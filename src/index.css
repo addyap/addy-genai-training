@@ -359,12 +359,17 @@
   isolation: isolate;
   background: radial-gradient(120% 120% at 70% 40%, #141a46 0%, #0a0d24 55%, #070919 100%);
 }
-@media (min-width: 1100px) {
+@media (min-width: 900px) {
   /* copy and board share one centred frame (--half = half its inner width), so the
-     margins either side match at every width instead of the board hugging the window edge */
-  .hero-stage { --half: min(648px, 50vw - 32px); min-height: clamp(580px, calc(82svh - 40px), 760px); }
+     margins either side match at every width instead of the board hugging the window edge.
+     --copy is the copy column: narrower on tablets so the board still fits beside it. */
+  .hero-stage { --half: min(648px, 50vw - 32px); --copy: 440px; min-height: clamp(560px, calc(82svh - 40px), 760px); }
   .hero-stage .hero-content { max-width: 1360px; }
-  .hero-stage .hero-copy { max-width: 560px; }
+  .hero-stage .hero-copy { max-width: var(--copy); }
+  .hero-stage .hero-head { font-size: clamp(2.6rem, 4.4vw, 4.3rem); }
+}
+@media (min-width: 1100px) {
+  .hero-stage { --copy: 560px; }
   .hero-stage .hero-head { font-size: clamp(2.9rem, 4.4vw, 4.3rem); }
 }
 /* the aurora: four slow colour fields, one per agent */
@@ -386,10 +391,10 @@
   mask-image: radial-gradient(80% 90% at 70% 50%, #000, transparent 80%);
 }
 /* keep the copy readable over the board */
-@media (min-width: 1100px) {
+@media (min-width: 900px) {
   .hero-stage::after {
     content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background: linear-gradient(90deg, #0a0d24 0%, rgb(10 13 36 / 0.85) calc(50% - var(--half) + 420px), rgb(10 13 36 / 0) calc(50% - var(--half) + 600px));
+    background: linear-gradient(90deg, #0a0d24 0%, rgb(10 13 36 / 0.85) calc(50% - var(--half) + var(--copy) * 0.75), rgb(10 13 36 / 0) calc(50% - var(--half) + var(--copy) + 40px));
   }
 }
 
@@ -421,12 +426,12 @@
   transform-style: preserve-3d;
   transform: translateX(-2%) scale(calc(var(--s) * 0.93)) rotateX(calc(20deg - var(--py) * 8deg)) rotateY(calc(-18deg + var(--px) * 10deg)) rotateZ(4deg);
 }
-@media (min-width: 1100px) {
-  /* right of the copy column (560px + 24px gap), out to the frame's edge (+24px bleed) */
-  .hero-canvas { left: calc(50% - var(--half) + 584px); right: calc(50% - var(--half) - 24px); }
+@media (min-width: 900px) {
+  /* right of the copy column (+24px gap), out to the frame's edge (+24px bleed) */
+  .hero-canvas { left: calc(50% - var(--half) + var(--copy) + 24px); right: calc(50% - var(--half) - 24px); }
   .hc-board { transform: translateY(44px) scale(calc(var(--s) * 1.06)) rotateX(calc(20deg - var(--py) * 8deg)) rotateY(calc(-18deg + var(--px) * 10deg)) rotateZ(4deg); }
 }
-@media (max-width: 1099px) {
+@media (max-width: 899px) {
   .hero-stage { justify-content: flex-start; }
   .hero-content { order: 1; }
   .hero-canvas { position: relative; order: 2; left: auto; right: auto; top: auto; width: 100%; height: clamp(250px, 70vw, 440px); margin: -1.5rem 0 0.5rem; }
@@ -726,7 +731,7 @@
 
 /* Scroll handoff, side-by-side layout only: the copy lifts and recedes as the answer
    dissolves. Stacked, the answer sits below the copy, so the copy must stay put. */
-@media (prefers-reduced-motion: no-preference) and (min-width: 1100px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
   @supports (animation-timeline: scroll()) {
     @keyframes heroExit {
       to { opacity: 0.15; translate: 0 -48px; }

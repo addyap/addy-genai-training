@@ -381,6 +381,78 @@
   z-index: 1;
   display: block;
 }
+/* 3D sculpture (Blender model, three.js): settles in once the prompt is sent.
+   Desktop only; the still render stands in under reduced motion. */
+.hero-sculpture {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.96;
+  transition: opacity var(--dur-hero) var(--ease-out-expo), scale var(--dur-hero) var(--ease-out-expo);
+}
+.hero-sculpture canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-sculpture img {
+  display: none;
+  position: absolute;
+  left: 68%;
+  top: 50%;
+  translate: -50% -50%;
+  /* the render's halo spans ~77% of the image; match the constellation radius */
+  height: min(80%, 0.8 * 100vw);
+  width: auto;
+}
+.hero-sculpture.is-still img { display: block; }
+.hero-stage.is-done .hero-sculpture.is-ready { opacity: 1; scale: 1; }
+@media (min-width: 821px) {
+  .hero-sculpture { display: block; }
+  /* Room for the sculpture: a near-full-screen stage on desktop. */
+  .hero-stage { min-height: clamp(560px, calc(100svh - 120px), 820px); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-sculpture { transition: none; scale: 1; } }
+
+/* Showreel (Remotion film) */
+.showreel-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: hsl(var(--ia-navy-soft));
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 40px 120px -40px rgb(0 0 0 / 0.75), 0 0 120px -30px hsl(var(--ia-violet) / 0.55);
+}
+.showreel-toggle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 999px;
+  color: hsl(var(--ia-navy));
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 12px 40px -12px rgb(0 0 0 / 0.6);
+  transition: scale var(--dur-base) var(--ease-out-quart), background-color var(--dur-fast) var(--ease-out-quart),
+    left var(--dur-slow) var(--ease-out-expo), top var(--dur-slow) var(--ease-out-expo), width var(--dur-slow) var(--ease-out-expo), height var(--dur-slow) var(--ease-out-expo);
+}
+.showreel-toggle:hover { scale: 1.05; background: #fff; }
+.showreel-toggle:focus-visible { outline: 2px solid hsl(var(--ia-amber)); outline-offset: 3px; }
+/* While playing, the control moves to a quiet corner instead of covering the film. */
+.showreel-toggle.is-playing {
+  left: 2.25rem;
+  top: calc(100% - 2.25rem);
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #fff;
+  background: rgb(17 23 49 / 0.55);
+  backdrop-filter: blur(8px);
+}
+.showreel-toggle.is-playing:hover { background: rgb(17 23 49 / 0.8); }
+@media (prefers-reduced-motion: reduce) { .showreel-toggle { transition: none; } }
+
 .hero-kicker {
   display: inline-flex;
   align-items: center;
@@ -409,6 +481,9 @@
 .hero-head .line {
   display: block;
   overflow: hidden;
+  /* room for descenders (the g of « intelligence ») inside the reveal mask */
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
 }
 .hero-head .line > span {
   display: block;
@@ -419,6 +494,10 @@
   background-clip: text;
   color: transparent;
   padding-right: 0.06em;
+  /* the clipped gradient only paints inside the box: extend it under descenders */
+  display: inline-block;
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
 }
 .hero-prompt {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;

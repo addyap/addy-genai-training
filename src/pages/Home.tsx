@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { MessageSquare, ImageIcon, Workflow, FileSpreadsheet, Building2, User, ShieldCheck, ArrowRight, ArrowUpRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import HeroSection from '../components/home/HeroSection';
+import ShowreelSection from '../components/home/ShowreelSection';
 import SectionHeading from '../components/SectionHeading';
 import { Button } from '../components/ui/button';
 import { getCreations } from '../lib/creations';
@@ -209,6 +210,8 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      <ShowreelSection />
 
       {/* Audience split */}
       <section className="py-14 sm:py-24 bg-secondary/40">

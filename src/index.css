@@ -344,21 +344,36 @@
 
 /* ============================================================
    Signature hero — "De l'intention à l'intelligence"
-   A live prompt turns a 40-page report into its five-point answer.
+   Copy on the left; the studio (HeroStudio.tsx) designs its answer live on the right.
+   --hue is set by the studio: the stage takes the colour of the case on screen.
    ============================================================ */
+@property --hue { syntax: "<number>"; inherits: true; initial-value: 256; }
 .hero-stage {
   --hero-navy: 230 48% 10%;
   --hero-navy-2: 230 48% 13%;
+  --hue: 256;
   position: relative;
   min-height: clamp(420px, 56svh, 600px);
   display: flex;
   align-items: center;
   overflow: hidden;
   isolation: isolate;
+  transition: --hue 1400ms var(--ease-out-quart);
   background:
-    radial-gradient(120% 90% at 78% 42%, hsl(256 60% 60% / 0.22), transparent 60%),
+    radial-gradient(70% 80% at 82% 45%, hsl(var(--hue) 70% 60% / 0.26), transparent 62%),
     radial-gradient(90% 70% at 8% 8%, hsl(var(--ia-violet-deep) / 0.16), transparent 55%),
     linear-gradient(180deg, hsl(var(--hero-navy-2)), hsl(var(--hero-navy)) 70%);
+}
+/* a faint dot grid: the drafting table the studio works on */
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(70% 80% at 75% 50%, #000, transparent 75%);
 }
 .hero-stage::after {
   content: "";
@@ -368,55 +383,204 @@
   translate: -50% 0;
   width: 120%;
   height: 60%;
-  background: radial-gradient(50% 50% at 50% 50%, hsl(256 60% 60% / 0.14), transparent 70%);
+  background: radial-gradient(50% 50% at 50% 50%, hsl(var(--hue) 60% 60% / 0.14), transparent 70%);
   filter: blur(20px);
   z-index: 0;
   pointer-events: none;
 }
-/* The report → answer particle field (heroField.ts). Covers the whole stage so
-   dust can drift behind everything; the report and answer sit in their region. */
-.hero-field {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  display: block;
-  pointer-events: none;
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: center; }
+@media (min-width: 1100px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 3.5rem; }
+  .hero-stage { min-height: clamp(640px, calc(100svh - 72px), 860px); }
+  .hero-stage .hero-head { font-size: clamp(3rem, 5.2vw, 4.75rem); }
 }
-.hero-field-label {
-  position: absolute;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  color: hsl(250 40% 86% / 0.62);
-  white-space: nowrap;
-  pointer-events: none;
+
+/* ---- the studio ---- */
+.studio {
+  --accent: hsl(var(--hue) 75% 72%);
+  --accent-ink: hsl(var(--hue) 55% 42%);
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, hsl(230 40% 19% / 0.82), hsl(230 45% 14% / 0.88));
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 40px 100px -40px rgb(0 0 0 / 0.8),
+    0 0 90px -30px hsl(var(--hue) 70% 60% / 0.55);
+  color: #fff;
+  font-size: 0.9rem;
+}
+.studio-top { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.15rem 0.35rem 0.85rem; }
+.studio-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(255 255 255 / 0.72); white-space: nowrap; }
+.studio-spark { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px hsl(var(--hue) 75% 72% / 0.18); }
+.studio.is-designing .studio-spark { animation: studioPulse 1.1s ease-in-out infinite; }
+@keyframes studioPulse { 50% { box-shadow: 0 0 0 7px hsl(var(--hue) 75% 72% / 0.06); } }
+.studio-steps { display: flex; gap: 0.4rem; flex: none; margin: 0; padding: 0; list-style: none; }
+.studio-steps li { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.68rem; color: rgb(255 255 255 / 0.4); transition: color 300ms; }
+.studio-steps .tick { display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; font-size: 0.6rem; font-weight: 700; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); transition: background-color 300ms, color 300ms, box-shadow 300ms; }
+.studio-steps li.is-now { color: #fff; }
+.studio-steps li.is-now .tick { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+.studio-steps li.is-done { color: rgb(255 255 255 / 0.7); }
+.studio-steps li.is-done .tick { background: var(--accent); color: hsl(230 48% 12%); box-shadow: none; }
+.studio-steps .lbl { display: none; }
+.studio-steps li.is-now .lbl { display: inline; }
+.studio.step-4 .studio-steps li:last-child .lbl { display: inline; }
+
+.studio-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 0.2rem 0.75rem; }
+.studio-tab {
+  border-radius: 999px;
+  padding: 0.38rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  transition: color 200ms, background-color 200ms, box-shadow 200ms;
+}
+.studio-tab:hover { color: #fff; background: rgb(255 255 255 / 0.1); }
+.studio-tab[aria-pressed="true"] { color: hsl(230 48% 12%); background: hsl(var(--tab-hue) 75% 75%); box-shadow: none; }
+.studio-tab:focus-visible { outline: 2px solid hsl(var(--ia-amber)); outline-offset: 2px; }
+
+.studio-composer {
+  display: flex; align-items: flex-end; gap: 0.75rem;
+  min-height: 3.6rem;
+  padding: 0.7rem 0.7rem 0.7rem 1rem;
+  border-radius: 1rem;
+  background: rgb(0 0 0 / 0.22);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.studio-typed { flex: 1; font-size: 0.92rem; line-height: 1.4; color: #fff; min-height: 1.4em; }
+.studio-caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; translate: 0 0.18em; background: var(--accent); }
+.studio-send {
+  flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  color: hsl(230 48% 12%); background: rgb(255 255 255 / 0.85);
+  transition: scale 200ms var(--ease-out-quart), background-color 300ms;
+}
+.studio-send.is-pulse { scale: 0.86; background: var(--accent); }
+.studio-send.is-sent { background: var(--accent); }
+
+/* the generated artifact: a light sheet, real text, on the navy studio */
+.studio-paper {
+  position: relative;
+  margin-top: 0.75rem;
+  min-height: 21.5rem;
+  padding: 1.15rem 1.25rem 1rem;
+  border-radius: 1rem;
+  background: #fbf9f4;
+  color: hsl(230 40% 16%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 18px 40px -20px rgb(0 0 0 / 0.6);
+  overflow: hidden;
+}
+.js .studio:not(.is-live) .studio-paper > * { visibility: hidden; }
+.studio-grid {
+  position: absolute; inset: 0.75rem 1.25rem; pointer-events: none; opacity: 0;
+  background-image: repeating-linear-gradient(90deg, hsl(var(--hue) 70% 55% / 0.045) 0 calc((100% - 7 * 10px) / 8), transparent 0 calc((100% - 7 * 10px) / 8 + 10px));
+  transition: opacity 500ms var(--ease-out-quart);
+}
+.studio.step-0 .studio-grid { opacity: 0.55; }
+.studio.is-designing .studio-grid { opacity: 1; }
+
+.studio-block {
+  position: relative;
+  display: flex; align-items: baseline; gap: 0.75rem;
+  opacity: 0; translate: 0 6px;
+  transition: opacity 260ms var(--ease-out-quart), translate 380ms var(--ease-out-expo);
+}
+.studio-block.is-shown { opacity: 1; translate: 0 0; }
+.studio-block + .studio-block { margin-top: 0.55rem; }
+.studio-text { flex: 1; min-width: 0; }
+/* wireframe outline and live measurement while the studio designs */
+.studio-block::before {
+  content: ""; position: absolute; inset: -4px -6px; border-radius: 6px; pointer-events: none;
+  border: 1px dashed hsl(var(--hue) 60% 50% / 0.55);
+  opacity: 0; transition: opacity 400ms;
+}
+.studio.is-designing .studio-block.is-shown::before { opacity: 1; }
+.studio.is-designing .studio-block.is-active::before { border-style: solid; border-color: var(--accent-ink); background: hsl(var(--hue) 80% 60% / 0.06); }
+.studio-dim {
+  position: absolute; right: -6px; top: -4px; translate: 0 -100%;
+  padding: 1px 5px; border-radius: 4px 4px 0 0;
+  font: 600 0.58rem/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: #fff; background: var(--accent-ink);
+  opacity: 0; transition: opacity 200ms; white-space: nowrap; pointer-events: none;
+}
+.studio.is-designing .studio-block.is-active .studio-dim { opacity: 1; }
+/* words: skeleton bars in their true line positions until written */
+.studio-block .w {
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  color: transparent;
+  background: hsl(230 25% 50% / 0.16);
+  transition: color 160ms, background-color 260ms;
+}
+.studio-block .w.is-on { color: inherit; background: transparent; }
+
+.studio-block.is-meta { font: 600 0.62rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: hsl(230 15% 45%); }
+.studio-block.is-title { font: 700 1.2rem/1.2 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.015em; margin-bottom: 0.25rem; }
+.studio-block.is-sub { font-weight: 700; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); margin-top: 0.85rem !important; }
+.studio-block.is-text { font-size: 0.86rem; line-height: 1.5; }
+.studio-block.is-item { font-size: 0.86rem; line-height: 1.4; padding-left: 1.6rem; }
+.studio-block.is-item::after {
+  content: ""; position: absolute; left: 0.45rem; top: 0.5em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-ink);
+}
+.studio-paper.is-brief { counter-reset: pt; }
+.studio-paper.is-brief .studio-block.is-item { counter-increment: pt; padding-left: 1.9rem; }
+.studio-paper.is-brief .studio-block.is-item::after {
+  content: counter(pt); top: 0.05em; left: 0; width: 1.3rem; height: 1.3rem; display: grid; place-items: center;
+  font: 700 0.68rem/1 "Bricolage Grotesque", system-ui, sans-serif; color: #fff;
+}
+.studio-block.is-tags { font-size: 0.82rem; font-weight: 600; color: var(--accent-ink); }
+.studio-block.is-field { font-size: 0.82rem; padding-bottom: 0.5rem; border-bottom: 1px solid hsl(230 20% 50% / 0.14); }
+.studio-label { display: inline-block; width: 3.6rem; color: hsl(230 15% 48%); }
+.studio-paper.is-email .studio-block.is-field + .studio-block.is-text { margin-top: 0.9rem; }
+.studio-paper.is-post .studio-block.is-field { border: 0; align-items: center; }
+.studio-avatar { display: inline-block; vertical-align: middle; margin-right: 0.6rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-ink)); }
+.studio-who { color: hsl(230 15% 45%); }
+.studio-who b { color: hsl(230 40% 16%); }
+.studio-cite {
+  flex: none; font: 600 0.62rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  padding: 0.25rem 0.4rem; border-radius: 4px; color: var(--accent-ink); background: hsl(var(--hue) 70% 55% / 0.12);
+  opacity: 0; scale: 0.8; transition: opacity 240ms, scale 320ms var(--ease-out-expo);
+}
+.studio-cite.is-on { opacity: 1; scale: 1; }
+
+.studio-checks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+.studio-check {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.28rem 0.55rem; border-radius: 999px;
+  font-size: 0.7rem; font-weight: 600; color: hsl(152 45% 26%); background: hsl(152 50% 45% / 0.13);
+  opacity: 0; translate: 0 4px; transition: opacity 260ms, translate 360ms var(--ease-out-expo);
+}
+.studio-check.is-on { opacity: 1; translate: 0 0; }
+
+/* the AI's cursor: lays out, writes, checks */
+.studio-cursor {
+  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none;
+  display: flex; align-items: flex-start; gap: 2px;
   opacity: 0;
-  translate: 0 6px;
-  transition: opacity 600ms var(--ease-out-quart), translate 600ms var(--ease-out-expo);
+  transition-property: transform, opacity; transition-timing-function: var(--ease-out-quart);
 }
-.hero-field-label .dot { width: 6px; height: 6px; border-radius: 50%; background: hsl(var(--ia-amber)); }
-.hero-field-label.is-answer { color: hsl(40 33% 90% / 0.8); text-transform: uppercase; letter-spacing: 0.16em; font-family: inherit; font-weight: 600; }
-.hero-stage.is-typing .hero-field-label.is-deck { opacity: 1; translate: 0 0; }
-.hero-stage.is-done .hero-field-label.is-answer { opacity: 1; translate: 0 0; transition-delay: 900ms; }
-.hero-stage.is-quick .hero-field-label.is-answer,
-.hero-stage.is-still .hero-field-label.is-answer { transition-delay: 0ms; }
-/* Below the side-by-side breakpoint the report gets its own band under the copy. */
-.hero-field-slot {
-  margin-top: 2.25rem;
-  height: clamp(250px, 60vw, 380px);
+.studio-cursor svg { fill: var(--accent-ink); stroke: #fff; stroke-width: 1.2; translate: -2px -2px; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25)); }
+.studio-cursor span {
+  margin-top: 12px; padding: 1px 6px; border-radius: 999px;
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.04em; color: #fff; background: var(--accent-ink);
 }
-@media (min-width: 1180px) {
-  .hero-field-slot { display: none; }
-  /* Room for the report and its answer: a near-full-screen stage. */
-  .hero-stage { min-height: clamp(600px, calc(100svh - 120px), 840px); }
+
+.studio-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 0.35rem 0.1rem; font-size: 0.72rem; color: rgb(255 255 255 / 0.5); }
+.studio-replay { display: inline-flex; align-items: center; gap: 0.35rem; color: rgb(255 255 255 / 0.8); font-weight: 600; }
+.studio-replay:hover { color: #fff; }
+
+@media (max-width: 639px) {
+  .studio { padding: 0.75rem; border-radius: 1.25rem; }
+  .studio-paper { min-height: 27rem; padding: 1rem; }
+  .studio-title { font-size: 0.64rem; }
+  .studio-steps .lbl { display: none !important; }
 }
-@media (prefers-reduced-motion: reduce) { .hero-field-label { transition: none; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage { transition: none; }
+  .studio *, .studio *::before, .studio *::after { transition: none !important; animation: none !important; }
+}
 
 /* Showreel (Remotion film) */
 .showreel-frame {
@@ -504,32 +668,6 @@
   padding-bottom: 0.24em;
   margin-bottom: -0.24em;
 }
-.hero-prompt {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: clamp(0.8rem, 1.35vw, 0.98rem);
-  color: hsl(210 40% 88%);
-  min-height: 1.5em;
-}
-/* Phones: the full prompt takes two lines, so reserve them and the copy below never jumps */
-@media (max-width: 639px) {
-  .hero-prompt { min-height: 3.1em; }
-}
-/* Inline flow: on narrow screens the prompt wraps under itself and the caret follows the text */
-.hero-prompt .chev { color: hsl(256 70% 80%); margin-right: 0.6rem; }
-.hero-prompt .typed { color: #fff; }
-/* Caret: solid while typing, blinks a few times when idle, then rests solid */
-.hero-caret {
-  display: inline-block;
-  width: 0.62ch;
-  height: 1.05em;
-  margin-left: 0.4rem;
-  translate: 0 0.16em;
-  background: hsl(var(--ia-amber));
-  animation: heroBlink 1.05s steps(1) 4;
-}
-.hero-stage.is-typing .hero-caret { animation: none; }
-@keyframes heroBlink { 50% { opacity: 0; } }
-
 /* Entrance orchestration (docs/MOTION.md §2). Hidden states need html.js (set inline in
    index.html), so the prerendered hero is readable without JavaScript. */
 .js .hero-reveal { opacity: 0; transform: translateY(12px); }
@@ -538,20 +676,10 @@
    waiting for JS: it rises a short way from first paint, in CSS alone. */
 .hero-head .line > span { animation: heroUp var(--dur-hero) var(--ease-out-expo) both; }
 .hero-head .line:nth-child(2) > span { animation-delay: 100ms; }
-.hero-stage.is-live .hero-prompt { animation: heroFade 500ms 550ms var(--ease-out-quart) both; }
-.hero-stage.is-live .hero-sub { animation: heroRise 700ms 700ms var(--ease-out-expo) both; }
-.hero-stage.is-live .hero-meta { animation: heroFade 700ms 850ms var(--ease-out-quart) both; }
-.hero-stage.is-live .hero-cta { animation: heroRise 700ms 950ms var(--ease-out-expo) both; }
-
-/* Return visit in the same session: one short settle instead of the full sequence */
-.hero-stage.is-live.is-quick .hero-kicker,
-.hero-stage.is-live.is-quick .hero-prompt,
-.hero-stage.is-live.is-quick .hero-sub,
-.hero-stage.is-live.is-quick .hero-meta,
-.hero-stage.is-live.is-quick .hero-cta {
-  animation-duration: 300ms;
-  animation-delay: 0ms;
-}
+.hero-stage.is-live .hero-studio-wrap { animation: heroRise 900ms 300ms var(--ease-out-expo) both; }
+.hero-stage.is-live .hero-sub { animation: heroRise 700ms 250ms var(--ease-out-expo) both; }
+.hero-stage.is-live .hero-meta { animation: heroFade 700ms 350ms var(--ease-out-quart) both; }
+.hero-stage.is-live .hero-cta { animation: heroRise 700ms 400ms var(--ease-out-expo) both; }
 
 @keyframes heroUp { from { transform: translateY(0.35em); } to { transform: translateY(0); } }
 @keyframes heroRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -559,7 +687,7 @@
 
 /* Scroll handoff, side-by-side layout only: the copy lifts and recedes as the answer
    dissolves. Stacked, the answer sits below the copy, so the copy must stay put. */
-@media (prefers-reduced-motion: no-preference) and (min-width: 1180px) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 1100px) {
   @supports (animation-timeline: scroll()) {
     @keyframes heroExit {
       to { opacity: 0.15; translate: 0 -48px; }
@@ -576,9 +704,8 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-reveal { opacity: 1 !important; transform: none !important; }
   .hero-head .line > span { animation: none !important; transform: none !important; }
-  .hero-caret { animation: none; }
   .hero-stage.is-live .hero-kicker,
-  .hero-stage.is-live .hero-prompt,
+  .hero-stage.is-live .hero-studio-wrap,
   .hero-stage.is-live .hero-sub,
   .hero-stage.is-live .hero-meta,
   .hero-stage.is-live .hero-cta { animation: none !important; opacity: 1 !important; transform: none !important; }

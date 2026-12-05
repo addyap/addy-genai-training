@@ -22,12 +22,12 @@ const strings: Record<Locale, {
   fr: {
     home: 'Accueil', formations: 'Formations', faq: 'FAQ', about: 'À propos', contact: 'Contact',
     quote: 'Demander un devis', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu',
-    newTab: " (s'ouvre dans un nouvel onglet)", homeAria: 'Antony Addy, IA générative — Accueil',
+    newTab: " (s'ouvre dans un nouvel onglet)", homeAria: 'Antony Addy, formateur IA générative — Accueil',
   },
   en: {
     home: 'Home', formations: 'Training', faq: 'FAQ', about: 'About', contact: 'Contact',
     quote: 'Get a quote', openMenu: 'Open menu', closeMenu: 'Close menu',
-    newTab: ' (opens in a new tab)', homeAria: 'Antony Addy, Generative AI — Home',
+    newTab: ' (opens in a new tab)', homeAria: 'Antony Addy, generative AI trainer — Home',
   },
 };
 
@@ -111,16 +111,16 @@ const Header = () => {
         <div className="flex justify-between items-center py-3.5">
           {/* Brand + section name: the site stands on its own domain, so the
               Antony Addy logo lives here and goes to this site's home. */}
-          <Link to={lp('/')} className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" onClick={handleNavClick} aria-label={t.homeAria}>
+          <Link to={lp('/')} className="flex items-center gap-2.5 sm:gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" onClick={handleNavClick} aria-label={t.homeAria}>
             <img src={asset('/brand/antony-addy-logo.svg')} alt="" width={63} height={32} className="h-8 w-auto" />
             <span className="h-6 w-px bg-border" aria-hidden="true" />
-            <span className="font-display text-lg font-bold tracking-tight text-foreground">
-              {locale === 'en' ? 'Generative AI' : 'IA générative'}
+            <span className="font-display max-w-[7.5rem] sm:max-w-none text-[0.88rem] sm:text-lg font-bold leading-[1.1] sm:leading-tight tracking-tight text-foreground sm:whitespace-nowrap">
+              {locale === 'en' ? 'Generative AI trainer' : 'Formateur IA générative'}
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1">
             {navigation.map((item) => (
               <SiteLink
                 key={item.key}
@@ -138,7 +138,7 @@ const Header = () => {
 
           </div>
 
-          <div className="hidden lg:flex items-center gap-2.5 pl-3">
+          <div className="hidden xl:flex items-center gap-2.5 pl-3">
             <LangSwitcher />
             <a href={whatsappUrl(locale)} target="_blank" rel="noopener noreferrer nofollow">
               <Button size="sm" variant="outline" className="border-green-600/40 text-green-700 hover:border-green-600 hover:bg-green-600 hover:text-white">
@@ -155,7 +155,7 @@ const Header = () => {
           </div>
 
           {/* Mobile menu button */}
-          <div className="lg:hidden flex items-center gap-2">
+          <div className="xl:hidden flex items-center gap-2">
             <LangSwitcher />
             <Button
               variant="ghost"
@@ -173,7 +173,7 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div id="mobile-nav-menu" className="motion-sheet lg:hidden border-t border-border/70 bg-background">
+          <div id="mobile-nav-menu" className="motion-sheet xl:hidden border-t border-border/70 bg-background">
             <div className="px-2 pt-3 pb-4 space-y-1">
               {navigation.map((item) => (
                 <SiteLink

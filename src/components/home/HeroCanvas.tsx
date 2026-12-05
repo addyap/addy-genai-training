@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, Mail, Play, Sparkles, Table2, Users } from 'lucide-react';
+import './heroCanvas.css';
 import { AGENT_HUE, BOARD, type AgentId, type CanvasCopy, type Tile } from './heroCanvas.data';
 
 /**
@@ -12,7 +13,7 @@ import { AGENT_HUE, BOARD, type AgentId, type CanvasCopy, type Tile } from './he
  * Reduced motion: the finished board, still. Prerender: the finished board.
  */
 
-type Phase = 'idle' | 'wire' | 'fill' | 'done';
+export type Phase = 'idle' | 'wire' | 'fill' | 'done';
 interface Cursor { x: number; y: number; on: boolean; fast: boolean }
 const AGENTS: AgentId[] = ['text', 'visual', 'data', 'voice'];
 
@@ -171,7 +172,7 @@ const HeroCanvas = ({ copy, onPrompt }: { copy: CanvasCopy; onPrompt: (p: string
   );
 };
 
-const TileView = ({ t, phase, copy }: { t: Tile; phase: Phase; copy: CanvasCopy }) => (
+export const TileView = ({ t, phase, copy, bodyStyle }: { t: Tile; phase: Phase; copy: CanvasCopy; bodyStyle?: React.CSSProperties }) => (
   <div
     className={`hc-tile is-${t.kind} is-${phase}`}
     style={{
@@ -180,7 +181,7 @@ const TileView = ({ t, phase, copy }: { t: Tile; phase: Phase; copy: CanvasCopy 
     } as React.CSSProperties}
   >
     <span className="hc-dim">{t.kind} · {t.w}×{t.h}</span>
-    <div className="hc-body">{renderBody(t, copy)}</div>
+    <div className="hc-body" style={bodyStyle}>{renderBody(t, copy)}</div>
   </div>
 );
 

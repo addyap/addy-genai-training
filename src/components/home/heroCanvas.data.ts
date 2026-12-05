@@ -1,4 +1,5 @@
-import type { Locale } from '@/i18n';
+/** Same as `Locale` in @/i18n; kept local so the Remotion film can import this file. */
+type Locale = 'fr' | 'en';
 
 /**
  * The hero canvas: what four AI agents build at once. Each tile is one piece of

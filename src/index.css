@@ -344,7 +344,7 @@
 
 /* ============================================================
    Signature hero — "De l'intention à l'intelligence"
-   A live prompt blooms into a cursor-reactive constellation.
+   A live prompt turns a 40-page report into its five-point answer.
    ============================================================ */
 .hero-stage {
   --hero-navy: 230 48% 10%;
@@ -373,45 +373,50 @@
   z-index: 0;
   pointer-events: none;
 }
-.hero-canvas {
+/* The report → answer particle field (heroField.ts). Covers the whole stage so
+   dust can drift behind everything; the report and answer sit in their region. */
+.hero-field {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
   display: block;
+  pointer-events: none;
 }
-/* 3D sculpture (Blender model, three.js): settles in once the prompt is sent.
-   Desktop only; the still render stands in under reduced motion. */
-.hero-sculpture {
-  display: none;
+.hero-field-label {
   position: absolute;
-  inset: 0;
   z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: hsl(250 40% 86% / 0.62);
+  white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  scale: 0.96;
-  transition: opacity var(--dur-hero) var(--ease-out-expo), scale var(--dur-hero) var(--ease-out-expo);
+  translate: 0 6px;
+  transition: opacity 600ms var(--ease-out-quart), translate 600ms var(--ease-out-expo);
 }
-.hero-sculpture canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero-sculpture img {
-  display: none;
-  position: absolute;
-  left: 68%;
-  top: 50%;
-  translate: -50% -50%;
-  /* the render's halo spans ~77% of the image; match the constellation radius */
-  height: min(80%, 0.8 * 100vw);
-  width: auto;
+.hero-field-label .dot { width: 6px; height: 6px; border-radius: 50%; background: hsl(var(--ia-amber)); }
+.hero-field-label.is-answer { color: hsl(40 33% 90% / 0.8); text-transform: uppercase; letter-spacing: 0.16em; font-family: inherit; font-weight: 600; }
+.hero-stage.is-typing .hero-field-label.is-deck { opacity: 1; translate: 0 0; }
+.hero-stage.is-done .hero-field-label.is-answer { opacity: 1; translate: 0 0; transition-delay: 900ms; }
+.hero-stage.is-quick .hero-field-label.is-answer,
+.hero-stage.is-still .hero-field-label.is-answer { transition-delay: 0ms; }
+/* Below the side-by-side breakpoint the report gets its own band under the copy. */
+.hero-field-slot {
+  margin-top: 2.25rem;
+  height: clamp(250px, 60vw, 380px);
 }
-.hero-sculpture.is-still img { display: block; }
-.hero-stage.is-done .hero-sculpture.is-ready { opacity: 1; scale: 1; }
-@media (min-width: 821px) {
-  .hero-sculpture { display: block; }
-  /* Room for the sculpture: a near-full-screen stage on desktop. */
-  .hero-stage { min-height: clamp(560px, calc(100svh - 120px), 820px); }
+@media (min-width: 1180px) {
+  .hero-field-slot { display: none; }
+  /* Room for the report and its answer: a near-full-screen stage. */
+  .hero-stage { min-height: clamp(600px, calc(100svh - 120px), 840px); }
 }
-@media (prefers-reduced-motion: reduce) { .hero-sculpture { transition: none; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero-field-label { transition: none; translate: 0 0; } }
 
 /* Showreel (Remotion film) */
 .showreel-frame {
@@ -552,8 +557,9 @@
 @keyframes heroRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes heroFade { from { opacity: 0; } to { opacity: 1; } }
 
-/* Scroll handoff: the copy lifts and recedes as the constellation dissolves */
-@media (prefers-reduced-motion: no-preference) {
+/* Scroll handoff, side-by-side layout only: the copy lifts and recedes as the answer
+   dissolves. Stacked, the answer sits below the copy, so the copy must stay put. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1180px) {
   @supports (animation-timeline: scroll()) {
     @keyframes heroExit {
       to { opacity: 0.15; translate: 0 -48px; }

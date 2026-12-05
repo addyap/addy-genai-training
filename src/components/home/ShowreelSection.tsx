@@ -4,8 +4,8 @@ import SectionHeading from '../SectionHeading';
 import { useLocale, type Locale } from '@/i18n';
 import { asset } from '@/lib/site';
 
-// The site showreel: made in Remotion (video/), with the hero sculpture modelled in
-// Blender (design/blender/). Silent, so it can play muted; every idea is on screen.
+// The site showreel: made in Remotion (video/), drawing the hero's own particle
+// renderer (heroField.ts) frame by frame. Silent, so it can play muted; every idea is on screen.
 // Sources load only near the viewport; it plays only while visible, never with
 // reduced motion, and always has a visible pause control (WCAG 2.2.2).
 
@@ -17,7 +17,7 @@ const COPY = {
     play: 'Lire la vidéo',
     pause: 'Mettre la vidéo en pause',
     label: "Film de présentation des formations en IA générative d'Antony Addy",
-    credit: 'Film animé avec Remotion · sculpture 3D modélisée dans Blender · interface en three.js',
+    credit: 'Film animé avec Remotion · particules en WebGL, le même moteur que cette page',
   },
   en: {
     eyebrow: 'In 30 seconds',
@@ -26,7 +26,7 @@ const COPY = {
     play: 'Play the video',
     pause: 'Pause the video',
     label: "Showreel of Antony Addy's generative-AI training",
-    credit: 'Animated in Remotion · 3D sculpture modelled in Blender · live in three.js',
+    credit: 'Animated in Remotion · WebGL particles, the same engine as this page',
   },
 } satisfies Record<Locale, Record<string, string>>;
 

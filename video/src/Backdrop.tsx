@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, random, staticFile } from "remotion";
+import { AbsoluteFill, random } from "remotion";
 import { C } from "./brand";
 
 /** Navy stage with the site's soft violet glow. */
@@ -57,9 +57,4 @@ export const Constellation: React.FC<{
       );
     })}
   </svg>
-);
-
-/** The Blender render of the hero sculpture (design/blender/hero_core.py). */
-export const Sculpture: React.FC<{ size: number; style?: React.CSSProperties }> = ({ size, style }) => (
-  <Img src={staticFile("sculpture.webp")} style={{ width: size, height: size, position: "absolute", ...style }} />
 );

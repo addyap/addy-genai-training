@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /ia/api/
+Disallow: /api/
 
-Sitemap: https://www.antonyaddy.com/ia/sitemap.xml
+Sitemap: https://ia.antonyaddy.com/sitemap.xml

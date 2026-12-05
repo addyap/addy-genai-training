@@ -4,7 +4,7 @@ import SEOHead from '../components/SEOHead';
 import SectionHeading from '../components/SectionHeading';
 import { Button } from '../components/ui/button';
 import { useLocale, localizePath, useT, type Locale } from '@/i18n';
-import { CONTACT_URL, asset, PERSON_REF, whatsappUrl } from '@/lib/site';
+import { CONTACT_URL, asset, PERSON_REF, SITE_URL, whatsappUrl } from '@/lib/site';
 
 const EXPERTISE_ICONS = [MessageSquare, ImageIcon, Workflow, FileSpreadsheet];
 const EXPERTISE_TONES = ['bg-primary/10 text-primary', 'bg-warm/20 text-warm-deep', 'bg-foreground/[0.07] text-foreground', 'bg-primary/10 text-primary'];
@@ -104,7 +104,7 @@ const buildJsonLd = (locale: Locale) => ({
   "provider": {
     ...PERSON_REF,
     "jobTitle": locale === 'en' ? "Adult-Education Trainer — Generative AI & English" : "Formateur Professionnel d'Adultes — IA générative et Anglais",
-    "image": "https://www.antonyaddy.com/ia/antonyaddy1.jpg",
+    "image": `${SITE_URL}/antonyaddy1.jpg`,
     "email": "formations@antonyaddy.com",
     "knowsLanguage": ["en", "fr", "de"],
     "knowsAbout": ["Generative AI", "Prompt engineering", "ChatGPT", "Claude", "Claude Code", "Gemini", "Perplexity", "Google Flow", "ElevenLabs", "Gamma", "AI agents", "AI automation", "GDPR", "EU AI Act", "Professional training"],

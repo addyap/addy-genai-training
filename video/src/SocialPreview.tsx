@@ -27,7 +27,7 @@ export const SocialPreview: React.FC<{ locale: Locale }> = ({ locale }) => {
           </div>
         </div>
         <div style={{ fontFamily: FONT.body, fontSize: 24, color: "rgba(255,255,255,0.72)", marginTop: 22 }}>
-          {locale === "fr" ? "Formateur certifié · Fréjus · Cannes" : "Certified trainer · Fréjus · Cannes"} · <b style={{ color: C.white }}>antonyaddy.com/ia</b>
+          {locale === "fr" ? "Formateur certifié · Fréjus · Cannes" : "Certified trainer · Fréjus · Cannes"} · <b style={{ color: C.white }}>ia.antonyaddy.com</b>
         </div>
       </div>
     </Stage>

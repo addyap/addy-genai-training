@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, MessageCircle } from 'lucide-react';
 import { Button } from './ui/button';
 import { useLocale, localizePath, canonicalPath, type Locale } from '@/i18n';
-import { CONTACT_URL, whatsappUrl } from '@/lib/site';
+import { CONTACT_URL, asset, whatsappUrl } from '@/lib/site';
 import SiteLink from './SiteLink';
 
 const navigation = [
@@ -22,12 +22,12 @@ const strings: Record<Locale, {
   fr: {
     home: 'Accueil', formations: 'Formations', faq: 'FAQ', about: 'À propos', contact: 'Contact',
     quote: 'Demander un devis', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu',
-    newTab: " (s'ouvre dans un nouvel onglet)", homeAria: 'IA générative — Accueil',
+    newTab: " (s'ouvre dans un nouvel onglet)", homeAria: 'Antony Addy, IA générative — Accueil',
   },
   en: {
     home: 'Home', formations: 'Training', faq: 'FAQ', about: 'About', contact: 'Contact',
     quote: 'Get a quote', openMenu: 'Open menu', closeMenu: 'Close menu',
-    newTab: ' (opens in a new tab)', homeAria: 'Generative AI — Home',
+    newTab: ' (opens in a new tab)', homeAria: 'Antony Addy, Generative AI — Home',
   },
 };
 
@@ -109,10 +109,11 @@ const Header = () => {
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-3.5">
-          {/* Section name, not a second logo: the shared bar above carries the
-              brand and goes to the hub; this goes to the AI section's home. */}
-          <Link to={lp('/')} className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" onClick={handleNavClick} aria-label={t.homeAria}>
-            <span className="h-2.5 w-2.5 rounded-full" style={{ background: '#553B9B' }} aria-hidden="true" />
+          {/* Brand + section name: the site stands on its own domain, so the
+              Antony Addy logo lives here and goes to this site's home. */}
+          <Link to={lp('/')} className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" onClick={handleNavClick} aria-label={t.homeAria}>
+            <img src={asset('/brand/antony-addy-logo.svg')} alt="" width={63} height={32} className="h-8 w-auto" />
+            <span className="h-6 w-px bg-border" aria-hidden="true" />
             <span className="font-display text-lg font-bold tracking-tight text-foreground">
               {locale === 'en' ? 'Generative AI' : 'IA générative'}
             </span>

@@ -362,10 +362,10 @@
 @media (min-width: 1100px) {
   /* copy and board share one centred frame (--half = half its inner width), so the
      margins either side match at every width instead of the board hugging the window edge */
-  .hero-stage { --half: min(648px, 50vw - 32px); min-height: clamp(660px, calc(100svh - 72px), 900px); }
+  .hero-stage { --half: min(648px, 50vw - 32px); min-height: clamp(580px, calc(82svh - 40px), 760px); }
   .hero-stage .hero-content { max-width: 1360px; }
   .hero-stage .hero-copy { max-width: 560px; }
-  .hero-stage .hero-head { font-size: clamp(3rem, 4.9vw, 4.7rem); }
+  .hero-stage .hero-head { font-size: clamp(2.9rem, 4.4vw, 4.3rem); }
 }
 /* the aurora: four slow colour fields, one per agent */
 .hero-aurora { position: absolute; inset: -20%; z-index: 0; pointer-events: none; filter: blur(70px) saturate(1.2); opacity: 0.75; }
@@ -429,7 +429,7 @@
 @media (max-width: 1099px) {
   .hero-stage { justify-content: flex-start; }
   .hero-content { order: 1; }
-  .hero-canvas { position: relative; order: 2; left: auto; right: auto; top: auto; width: 100%; height: clamp(300px, 86vw, 560px); margin: -1rem 0 1rem; }
+  .hero-canvas { position: relative; order: 2; left: auto; right: auto; top: auto; width: 100%; height: clamp(250px, 70vw, 440px); margin: -1.5rem 0 0.5rem; }
   .hc-board { transform: scale(calc(var(--s) * 1.02)) rotateX(18deg) rotateY(-14deg) rotateZ(3deg); }
 }
 .js .hero-canvas:not(.is-live) .hc-tile { visibility: hidden; }

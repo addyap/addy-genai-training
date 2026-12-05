@@ -17,8 +17,6 @@ import { CONTACT_URL, PERSON_REF, BUSINESS_REF, SITE_URL, siteUrl, whatsappUrl, 
 const PILLAR_ICONS = [MessageSquare, ImageIcon, Workflow, FileSpreadsheet];
 /** Which of the hero's four agents makes each skill (and so its hue). */
 const PILLAR_AGENTS: AgentId[] = ['text', 'visual', 'voice', 'data'];
-/** Bento spans on md+: wide, narrow / narrow, wide. */
-const PILLAR_SPANS = ['md:col-span-7', 'md:col-span-5', 'md:col-span-5', 'md:col-span-7'];
 /** Positions (%) of the roles around the hub in the company card (the teams on the CV: HR, marketing, support). */
 const ROLE_POS: [number, number, AgentId][] = [[15, 24, 'text'], [85, 24, 'visual'], [50, 92, 'data']];
 /** Tools orbiting the independent: only ones Antony trains on (CV 2026). */
@@ -37,10 +35,10 @@ const CONTENT = {
     pillarsTitle: 'Quatre compétences clés, quatre usages concrets',
     pillarsDesc: "Chaque formation part d'un besoin réel : gagner du temps, produire plus vite, décider mieux",
     pillars: [
-      { title: "IA conversationnelle & prompt engineering", description: "Utiliser ChatGPT, Claude, Gemini, Grok ou Perplexity efficacement : formuler les bonnes consignes, structurer un échange et obtenir des résultats fiables pour la rédaction, la recherche, l'organisation du travail et l'aide à la décision.", link: { to: "/diagnostic", label: "Faire le diagnostic IA responsable" } },
-      { title: "Création visuelle par IA", description: "Générer des images, des vidéos et des voix off avec des outils comme Google Flow, ElevenLabs, ChatGPT, Grok Imagine ou Canva pour la communication, le marketing et la création de contenu, sans compétences graphiques préalables.", link: { to: "/ressources#prompt-visuel", label: "Guide : bien prompter le visuel" } },
-      { title: "Automatisation & agents IA", description: "Connecter l'IA à vos outils du quotidien pour automatiser les tâches répétitives — tri d'emails, comptes rendus, veille, reporting — grâce à des agents IA, des plus simples jusqu'aux agents conçus avec Claude Code.", link: { to: "/ressources#automatisation", label: "Guide : identifier une tâche à automatiser" } },
-      { title: "IA intégrée à la bureautique", description: "Exploiter Gemini (Google Workspace) ou Copilot (Microsoft 365) directement dans vos documents, et créer présentations et documents avec Gamma.app, pour rédiger, synthétiser et analyser plus vite.", link: { to: "/ressources#bureautique", label: "Bibliothèque de prompts" } },
+      { title: "IA conversationnelle & prompt engineering", description: "Formuler les bonnes consignes à ChatGPT, Claude, Gemini ou Perplexity pour rédiger, chercher et décider plus vite.", link: { to: "/diagnostic", label: "Faire le diagnostic IA responsable" } },
+      { title: "Création visuelle par IA", description: "Créer images, vidéos et voix off avec Google Flow, ElevenLabs ou Grok Imagine, sans compétences graphiques.", link: { to: "/ressources#prompt-visuel", label: "Guide : bien prompter le visuel" } },
+      { title: "Automatisation & agents IA", description: "Confier les tâches répétitives à des agents IA, des plus simples jusqu'à ceux conçus avec Claude Code.", link: { to: "/ressources#automatisation", label: "Guide : identifier une tâche à automatiser" } },
+      { title: "IA intégrée à la bureautique", description: "Gemini dans Google Workspace et Gamma.app, directement dans vos documents, pour rédiger et synthétiser plus vite.", link: { to: "/ressources#bureautique", label: "Bibliothèque de prompts" } },
     ],
     responsibleTitle: 'Un cadre responsable, à chaque formation',
     responsibleBody: "Risques éthiques et juridiques, protection des données personnelles (RGPD), AI Act européen, fiabilité des réponses générées : chaque module intègre un temps dédié pour développer un regard critique et un usage sécurisé de l'IA, pas seulement sa prise en main technique.",
@@ -91,10 +89,10 @@ const CONTENT = {
     pillarsTitle: 'Four key skills, four concrete uses',
     pillarsDesc: "Every course starts from a real need: save time, produce faster, decide better",
     pillars: [
-      { title: "Conversational AI & prompt engineering", description: "Use ChatGPT, Claude, Gemini, Grok or Perplexity effectively: write the right instructions, structure an exchange and get reliable results for writing, research, organising work and supporting decisions.", link: { to: "/diagnostic", label: "Take the responsible-AI check" } },
-      { title: "AI visual creation", description: "Generate images, videos and voice-overs with tools like Google Flow, ElevenLabs, ChatGPT, Grok Imagine or Canva for communication, marketing and content creation — no prior design skills required.", link: { to: "/ressources#prompt-visuel", label: "Guide: prompting visuals well" } },
-      { title: "Automation & AI agents", description: "Connect AI to your everyday tools to automate repetitive tasks — email triage, meeting notes, monitoring, reporting — with AI agents, from simple ones to agents built with Claude Code.", link: { to: "/ressources#automatisation", label: "Guide: spot a task to automate" } },
-      { title: "AI inside your office suite", description: "Put Gemini (Google Workspace) or Copilot (Microsoft 365) to work right inside your documents, and build presentations and documents with Gamma.app, to write, summarise and analyse faster.", link: { to: "/ressources#bureautique", label: "Prompt library" } },
+      { title: "Conversational AI & prompt engineering", description: "Write the right instructions for ChatGPT, Claude, Gemini or Perplexity to write, research and decide faster.", link: { to: "/diagnostic", label: "Take the responsible-AI check" } },
+      { title: "AI visual creation", description: "Create images, videos and voice-overs with Google Flow, ElevenLabs or Grok Imagine, no design skills needed.", link: { to: "/ressources#prompt-visuel", label: "Guide: prompting visuals well" } },
+      { title: "Automation & AI agents", description: "Hand repetitive tasks to AI agents, from simple ones to agents built with Claude Code.", link: { to: "/ressources#automatisation", label: "Guide: spot a task to automate" } },
+      { title: "AI inside your office suite", description: "Gemini in Google Workspace and Gamma.app, right inside your documents, to write and summarise faster.", link: { to: "/ressources#bureautique", label: "Prompt library" } },
     ],
     responsibleTitle: 'A responsible framework, in every course',
     responsibleBody: "Ethical and legal risks, personal-data protection (GDPR), the EU AI Act, the reliability of generated answers: every module sets aside dedicated time to build a critical eye and safe, secure AI use — not just the technical how-to.",
@@ -211,27 +209,28 @@ const Home = () => {
             description={t.pillarsDesc}
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6" data-reveal-group>
+          {/* phones: a swipe row; tablets: 2 × 2; wide screens: one row of four */}
+          <div className="hs-swipe md:grid md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5" data-reveal-group>
             {t.pillars.map((pillar, index) => {
               const Icon = PILLAR_ICONS[index];
               const agent = PILLAR_AGENTS[index];
               return (
                 <div
                   key={pillar.title}
-                  className={`card-surface hs-card hs-spot relative p-5 sm:p-7 ${PILLAR_SPANS[index]}`}
+                  className="card-surface hs-card hs-spot relative flex flex-col p-5 sm:p-6"
                   style={{ '--hue': AGENT_HUE[agent] } as React.CSSProperties}
                   data-reveal
                 >
                   <span className="hs-bar" aria-hidden="true" />
                   <span className="hs-agent" aria-hidden="true"><b>0{index + 1}</b>{CANVAS[locale].agents[agent]}</span>
                   <SkillDemo kind={index as 0 | 1 | 2 | 3} />
-                  <h3 className="relative flex items-center gap-3 font-display text-lg sm:text-xl font-semibold text-foreground mb-3">
+                  <h3 className="relative flex items-center gap-3 font-display text-base sm:text-lg font-semibold leading-snug text-foreground mb-2">
                     <span className="hs-chip"><Icon className="h-4 w-4" /></span>
                     {pillar.title}
                   </h3>
-                  <p className="relative text-muted-foreground text-sm leading-relaxed">{pillar.description}</p>
+                  <p className="relative flex-1 text-muted-foreground text-sm leading-relaxed">{pillar.description}</p>
                   {pillar.link && (
-                    <Link to={lp(pillar.link.to)} className="relative mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+                    <Link to={lp(pillar.link.to)} className="relative mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
                       {pillar.link.label}
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
@@ -287,7 +286,7 @@ const Home = () => {
             description={t.audienceDesc}
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" data-reveal-group>
+          <div className="hs-swipe md:grid md:grid-cols-2 gap-6 sm:gap-8" data-reveal-group>
             <div className="card-surface hs-card hs-spot p-7 sm:p-8" data-reveal>
               <div className="hs-team" aria-hidden="true">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -392,7 +391,8 @@ const Home = () => {
             description={t.worksDesc}
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" data-reveal-group>
+          {/* compact: the screen, its name and tag; the description shows on hover (and to screen readers) */}
+          <div className="hs-swipe is-works md:grid md:grid-cols-3 gap-4 sm:gap-5" data-reveal-group>
             {creations.map((c) => (
               <a
                 key={c.name}
@@ -402,22 +402,18 @@ const Home = () => {
                 className="card-surface hs-work group relative flex flex-col overflow-hidden hover:shadow-card-hover"
                 data-reveal
               >
-                <div className={`hs-screen bg-gradient-to-br ${c.accent}`} aria-hidden="true">
-                  <div className="hs-chrome"><i /><i /><i /><span>{host(c.url)}</span></div>
-                  <span className="hs-mono">{c.name}</span>
+                <div className={`hs-screen bg-gradient-to-br ${c.accent}`}>
+                  <div className="hs-chrome" aria-hidden="true"><i /><i /><i /><span>{host(c.url)}</span></div>
+                  <h3 className="hs-mono">{c.name}</h3>
+                  <p className="hs-desc">{c.description}</p>
                 </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="mb-3 flex items-start justify-between gap-3">
-                    <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
-                      {c.tag}
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
-                  </div>
-                  <h3 className="sr-only">{c.name}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground flex-1">{c.description}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                <div className="flex items-center justify-between gap-3 px-4 py-3">
+                  <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                    {c.tag}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground transition-colors group-hover:text-primary">
                     {t.discover}
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </div>
               </a>

@@ -1,19 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MessageCircle, MapPin } from 'lucide-react';
-import { FORMATIONS } from '@/lib/formations';
 import { useLocale, localizePath, type Locale } from '@/i18n';
 import SiteLink from './SiteLink';
-import { asset, whatsappUrl } from '@/lib/site';
+import { ENGLISH_SITE, asset, whatsappUrl } from '@/lib/site';
 
 const strings: Record<Locale, {
-  role: string; tagline: string; myTraining: string; navigation: string; contact: string;
+  role: string; tagline: string; english: string; navigation: string; contact: string;
   rights: string; newTab: string; links: { to: string; label: string }[];
 }> = {
   fr: {
     role: 'Formateur en IA Générative',
     tagline: "Formations pratiques en intelligence artificielle générative pour entreprises et indépendants, animées par un formateur professionnel d'adultes certifié d'État — en français ou en anglais.",
-    myTraining: 'Mes activités',
+    english: 'Formation en anglais',
     navigation: 'Navigation',
     contact: 'Contact',
     rights: 'Tous droits réservés.',
@@ -32,7 +31,7 @@ const strings: Record<Locale, {
   en: {
     role: 'Generative AI Trainer',
     tagline: 'Practical generative-AI training for companies and independent professionals, delivered by a state-certified adult-education trainer — in French or English.',
-    myTraining: 'What I do',
+    english: 'English training',
     navigation: 'Navigation',
     contact: 'Contact',
     rights: 'All rights reserved.',
@@ -75,28 +74,6 @@ const Footer = () => {
             <p className="text-white/65 max-w-sm leading-relaxed">
               {t.tagline}
             </p>
-
-            {/* Mes formations — cross-domain links */}
-            <div className="mt-6">
-              <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-white/50 mb-3">{t.myTraining}</h2>
-              <ul className="space-y-2">
-                {FORMATIONS.map((f) => (
-                  <li key={f.key}>
-                    {f.current ? (
-                      <span className="inline-flex items-center gap-2.5 font-medium text-white" aria-current="page">
-                        <span className="text-xs font-semibold" style={{ color: '#a995e6' }}>{f.number}</span>
-                        {f.label[locale]}
-                      </span>
-                    ) : (
-                      <a href={f.href} className="inline-flex items-center gap-2.5 text-white/70 hover:text-white transition-colors">
-                        <span className="text-xs font-semibold text-white/45">{f.number}</span>
-                        {f.label[locale]}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
           {/* Navigation Links */}
@@ -137,6 +114,7 @@ const Footer = () => {
         <div className="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/50">
           <p>© {new Date().getFullYear()} Antony Addy. {t.rights}</p>
           <p>SIRET : 483 178 893 00028</p>
+          <p><a href={ENGLISH_SITE} className="underline underline-offset-2 hover:text-white transition-colors">{t.english} → antonyaddy.com</a></p>
           <p>{locale === 'fr' ? 'Site réalisé par ' : 'Website by '}<a href={locale === 'fr' ? 'https://thevitrine.fr/' : 'https://thevitrine.fr/en/'} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white transition-colors">The Vitrine</a></p>
         </div>
       </div>

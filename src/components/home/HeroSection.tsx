@@ -17,7 +17,7 @@ import { CANVAS } from './heroCanvas.data';
 
 const HERO = {
   fr: {
-    kicker: '03 · IA générative · Antony Addy',
+    kicker: 'IA générative · Antony Addy',
     head1: "De l'intention",
     head2a: 'à ',
     head2b: "l'intelligence",
@@ -31,7 +31,7 @@ const HERO = {
     seeTraining: 'Voir les formations',
   },
   en: {
-    kicker: '03 · Generative AI · Antony Addy',
+    kicker: 'Generative AI · Antony Addy',
     head1: 'From intention',
     head2a: 'to ',
     head2b: 'intelligence',

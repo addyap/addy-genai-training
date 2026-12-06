@@ -12,7 +12,7 @@ import '../components/home/homeSections.css';
 import { Button } from '../components/ui/button';
 import { getCreations } from '../lib/creations';
 import { useLocale, localizePath, useT, type Locale } from '@/i18n';
-import { CONTACT_URL, PERSON_REF, BUSINESS_REF, SITE_URL, siteUrl, whatsappUrl, asset } from '@/lib/site';
+import { CONTACT_URL, PERSON_REF, BUSINESS_ID, SITE_URL, siteUrl, whatsappUrl, asset } from '@/lib/site';
 
 const PILLAR_ICONS = [MessageSquare, ImageIcon, Workflow, FileSpreadsheet];
 /** Which of the hero's four agents makes each skill (and so its hue). */
@@ -140,17 +140,17 @@ const CONTENT = {
 const buildJsonLd = (locale: Locale) => ({
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
+  "@id": BUSINESS_ID,
   "name": locale === 'en' ? "Antony Addy — Generative AI Training" : "Antony Addy — Formation IA Générative",
   "description": locale === 'en'
     ? "Generative-AI training for companies and independent professionals, delivered in French or English"
     : "Formations en intelligence artificielle générative pour entreprises et indépendants, animées en français ou en anglais",
   "url": siteUrl('/'),
-  "logo": "https://www.antonyaddy.com/brand/antony-addy-logo.png",
+  "logo": `${SITE_URL}/brand/antony-addy-logo.png`,
   "image": `${SITE_URL}/antonyaddy1.jpg`,
   "email": "formations@antonyaddy.com",
   "sameAs": ["https://www.linkedin.com/in/antonyaddy/"],
   "founder": PERSON_REF,
-  "parentOrganization": BUSINESS_REF,
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Fréjus",

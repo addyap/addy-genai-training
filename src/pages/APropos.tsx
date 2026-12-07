@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
-import { MessageSquare, ImageIcon, Workflow, FileSpreadsheet, CheckCircle2, Mail, MessageCircle, MapPin, Linkedin } from 'lucide-react';
+import { MessageSquare, ImageIcon, Workflow, FileSpreadsheet, Gamepad2, Globe, CheckCircle2, Mail, MessageCircle, MapPin, Linkedin } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import SectionHeading from '../components/SectionHeading';
 import { Button } from '../components/ui/button';
 import { useLocale, localizePath, useT, type Locale } from '@/i18n';
 import { CONTACT_URL, asset, PERSON_REF, SITE_URL, whatsappUrl } from '@/lib/site';
 
-const EXPERTISE_ICONS = [MessageSquare, ImageIcon, Workflow, FileSpreadsheet];
-const EXPERTISE_TONES = ['bg-primary/10 text-primary', 'bg-warm/20 text-warm-deep', 'bg-foreground/[0.07] text-foreground', 'bg-primary/10 text-primary'];
+const EXPERTISE_ICONS = [MessageSquare, ImageIcon, Workflow, FileSpreadsheet, Gamepad2, Globe];
+const EXPERTISE_TONES = ['bg-primary/10 text-primary', 'bg-warm/20 text-warm-deep', 'bg-foreground/[0.07] text-foreground', 'bg-primary/10 text-primary', 'bg-warm/20 text-warm-deep', 'bg-foreground/[0.07] text-foreground'];
 
 const CONTENT = {
   fr: {
@@ -29,8 +29,10 @@ const CONTENT = {
     expertise: [
       { title: "IA conversationnelle", description: "Usage quotidien de ChatGPT, Claude, Gemini, Grok et Perplexity pour la rédaction, la recherche, l'organisation du travail et l'aide à la décision" },
       { title: "Création visuelle", description: "Génération d'images, de vidéos et de voix off (Google Flow, ElevenLabs, ChatGPT, Grok Imagine, Canva) pour la communication et le marketing" },
-      { title: "Automatisation", description: "Conception d'agents IA, notamment avec Claude Code, pour automatiser des tâches complexes — exemple : un agent d'audit de sites web" },
+      { title: "Automatisation", description: "Conception d'agents IA, notamment avec Claude Code et Manus, pour automatiser des tâches complexes — exemple : un agent d'audit de sites web" },
       { title: "Bureautique augmentée", description: "Gemini intégré à Google Workspace, et création de présentations et documents avec Gamma.app" },
+      { title: "Pédagogie interactive", description: "Quiz et jeux pédagogiques conçus avec l'aide de l'IA de Kahoot, pour des séances de formation vivantes et participatives" },
+      { title: "Sites web conçus avec l'IA", description: "Création de sites avec Claude, jusqu'à l'intégration d'un CMS (Decap CMS via DecapBridge) pour en modifier le contenu sans coder" },
     ],
     qualEyebrow: 'Qualifications',
     qualTitle: 'Qualifications professionnelles',
@@ -70,8 +72,10 @@ const CONTENT = {
     expertise: [
       { title: "Conversational AI", description: "Daily use of ChatGPT, Claude, Gemini, Grok and Perplexity for writing, research, organising work and supporting decisions" },
       { title: "Visual creation", description: "Generating images, videos and voice-overs (Google Flow, ElevenLabs, ChatGPT, Grok Imagine, Canva) for communication and marketing" },
-      { title: "Automation", description: "Designing AI agents, notably with Claude Code, to automate complex tasks — for example, a website-audit agent" },
+      { title: "Automation", description: "Designing AI agents, notably with Claude Code and Manus, to automate complex tasks — for example, a website-audit agent" },
       { title: "Augmented office suite", description: "Gemini inside Google Workspace, and AI-built presentations and documents with Gamma.app" },
+      { title: "Interactive teaching", description: "Quizzes and learning games built with the help of Kahoot's AI, for lively, hands-on training sessions" },
+      { title: "AI-built websites", description: "Building websites with Claude, right through to CMS integration (Decap CMS via DecapBridge) so content can be edited without code" },
     ],
     qualEyebrow: 'Qualifications',
     qualTitle: 'Professional qualifications',
@@ -107,7 +111,7 @@ const buildJsonLd = (locale: Locale) => ({
     "image": `${SITE_URL}/antonyaddy1.jpg`,
     "email": "formations@antonyaddy.com",
     "knowsLanguage": ["en", "fr", "de"],
-    "knowsAbout": ["Generative AI", "Prompt engineering", "ChatGPT", "Claude", "Claude Code", "Gemini", "Perplexity", "Google Flow", "ElevenLabs", "Gamma", "AI agents", "AI automation", "GDPR", "EU AI Act", "Professional training"],
+    "knowsAbout": ["Generative AI", "Prompt engineering", "ChatGPT", "Claude", "Claude Code", "Gemini", "Grok", "Perplexity", "Manus", "Kahoot", "Google Flow", "ElevenLabs", "Gamma", "Decap CMS", "AI agents", "AI automation", "GDPR", "EU AI Act", "Professional training"],
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of the West of England, Bristol" },
   },
   "serviceType": "Formation IA Générative",
@@ -211,7 +215,7 @@ const APropos = () => {
             description={t.expertiseDesc}
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6" data-reveal-group>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" data-reveal-group>
             {t.expertise.map((item, index) => {
               const Icon = EXPERTISE_ICONS[index];
               return (

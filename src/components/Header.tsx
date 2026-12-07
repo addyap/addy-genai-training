@@ -10,22 +10,23 @@ const navigation = [
   { key: 'home', href: '/' },
   { key: 'formations', href: '/formations' },
   { key: 'faq', href: '/faq' },
+  { key: 'blog', href: '/blog' },
   { key: 'about', href: '/a-propos' },
   { key: 'contact', href: '/contact' },
 ] as const;
 
 const strings: Record<Locale, {
-  home: string; formations: string; faq: string; about: string; contact: string;
+  home: string; formations: string; faq: string; blog: string; about: string; contact: string;
   quote: string; openMenu: string; closeMenu: string;
   newTab: string; homeAria: string;
 }> = {
   fr: {
-    home: 'Accueil', formations: 'Formations', faq: 'FAQ', about: 'À propos', contact: 'Contact',
+    home: 'Accueil', formations: 'Formations', faq: 'FAQ', blog: 'Blog', about: 'À propos', contact: 'Contact',
     quote: 'Demander un devis', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu',
     newTab: " (s'ouvre dans un nouvel onglet)", homeAria: 'Antony Addy, formateur IA générative — Accueil',
   },
   en: {
-    home: 'Home', formations: 'Training', faq: 'FAQ', about: 'About', contact: 'Contact',
+    home: 'Home', formations: 'Training', faq: 'FAQ', blog: 'Blog', about: 'About', contact: 'Contact',
     quote: 'Get a quote', openMenu: 'Open menu', closeMenu: 'Close menu',
     newTab: ' (opens in a new tab)', homeAria: 'Antony Addy, generative AI trainer — Home',
   },
@@ -40,7 +41,8 @@ const Header = () => {
   const route = canonicalPath(location.pathname);
   const lp = (href: string) => localizePath(href, locale);
 
-  const isActive = (href: string) => location.pathname === lp(href);
+  const isActive = (href: string) =>
+    location.pathname === lp(href) || (href !== '/' && location.pathname.startsWith(`${lp(href)}/`));
 
   useEffect(() => {
     setIsMenuOpen(false);

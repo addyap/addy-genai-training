@@ -126,4 +126,94 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ia.antonyaddy.com/en/mentions-legales"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ia.antonyaddy.com/mentions-legales"/>
   </url>
+  <url>
+    <loc>https://ia.antonyaddy.com/blog</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ia.antonyaddy.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ia.antonyaddy.com/en/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ia.antonyaddy.com/blog"/>
+  </url>
+  <url>
+    <loc>https://ia.antonyaddy.com/en/blog</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ia.antonyaddy.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ia.antonyaddy.com/en/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ia.antonyaddy.com/blog"/>
+  </url>
+  <url>
+    <loc>https://ia.antonyaddy.com/blog/fluentory-plateformes-creees-avec-ia</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ia.antonyaddy.com/blog/fluentory-plateformes-creees-avec-ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ia.antonyaddy.com/en/blog/fluentory-plateformes-creees-avec-ia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ia.antonyaddy.com/blog/fluentory-plateformes-creees-avec-ia"/>
+  </url>
+  <url>
+    <loc>https://ia.antonyaddy.com/en/blog/fluentory-plateformes-creees-avec-ia</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ia.antonyaddy.com/blog/fluentory-plateformes-creees-avec-ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ia.antonyaddy.com/en/blog/fluentory-plateformes-creees-avec-ia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ia.antonyaddy.com/blog/fluentory-plateformes-creees-avec-ia"/>
+  </url>
+  <url>
+    <loc>https://ia.antonyaddy.com/blog/kahoot-ia-quiz-pedagogique</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ia.antonyaddy.com/blog/kahoot-ia-quiz-pedagogique"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ia.antonyaddy.com/en/blog/kahoot-ia-quiz-pedagogique"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ia.antonyaddy.com/blog/kahoot-ia-quiz-pedagogique"/>
+  </url>
+  <url>
+    <loc>https://ia.antonyaddy.com/en/blog/kahoot-ia-quiz-pedagogique</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ia.antonyaddy.com/blog/kahoot-ia-quiz-pedagogique"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ia.antonyaddy.com/en/blog/kahoot-ia-quiz-pedagogique"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ia.antonyaddy.com/blog/kahoot-ia-quiz-pedagogique"/>
+  </url>
+  <url>
+    <loc>https://ia.antonyaddy.com/blog/site-claude-decap-cms-decapbridge</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ia.antonyaddy.com/blog/site-claude-decap-cms-decapbridge"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ia.antonyaddy.com/en/blog/site-claude-decap-cms-decapbridge"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ia.antonyaddy.com/blog/site-claude-decap-cms-decapbridge"/>
+  </url>
+  <url>
+    <loc>https://ia.antonyaddy.com/en/blog/site-claude-decap-cms-decapbridge</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ia.antonyaddy.com/blog/site-claude-decap-cms-decapbridge"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ia.antonyaddy.com/en/blog/site-claude-decap-cms-decapbridge"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ia.antonyaddy.com/blog/site-claude-decap-cms-decapbridge"/>
+  </url>
+  <url>
+    <loc>https://ia.antonyaddy.com/blog/chatgpt-claude-perplexity-grok-manus-lequel-choisir</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ia.antonyaddy.com/blog/chatgpt-claude-perplexity-grok-manus-lequel-choisir"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ia.antonyaddy.com/en/blog/chatgpt-claude-perplexity-grok-manus-lequel-choisir"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ia.antonyaddy.com/blog/chatgpt-claude-perplexity-grok-manus-lequel-choisir"/>
+  </url>
+  <url>
+    <loc>https://ia.antonyaddy.com/en/blog/chatgpt-claude-perplexity-grok-manus-lequel-choisir</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ia.antonyaddy.com/blog/chatgpt-claude-perplexity-grok-manus-lequel-choisir"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ia.antonyaddy.com/en/blog/chatgpt-claude-perplexity-grok-manus-lequel-choisir"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ia.antonyaddy.com/blog/chatgpt-claude-perplexity-grok-manus-lequel-choisir"/>
+  </url>
 </urlset>

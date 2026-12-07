@@ -20,6 +20,12 @@ const frRoutes = [
   '/diagnostic',
   '/a-propos',
   '/mentions-legales',
+  '/blog',
+  // Keep in step with ARTICLE_SLUGS in src/lib/blog.ts
+  '/blog/fluentory-plateformes-creees-avec-ia',
+  '/blog/kahoot-ia-quiz-pedagogique',
+  '/blog/site-claude-decap-cms-decapbridge',
+  '/blog/chatgpt-claude-perplexity-grok-manus-lequel-choisir',
 ];
 
 // English mirror: /en, /en/formations, … (same components, locale from the /en prefix)
